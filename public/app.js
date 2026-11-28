@@ -120,7 +120,35 @@
   function regionOf(c){return RM[c]||(c?.startsWith('US-MI-')?'SLP':'US-MI');}
 
   // -- State --
-  let region='US-MI', all=[], map, markers=[];
+  let region='US-MI', all=[], map, markers=[], notableState='loading';
+  // eBird observation dates are local civil dates, not the API response time.
+  function admitNotable(packet,now=Date.now()){
+    if(packet?.region!=='US-MI'||packet.back!==7||!Array.isArray(packet.sightings))return null;
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+    const base=Date.parse(parts.year+'-'+parts.month+'-'+parts.day+'T00:00:00Z');
+    if(!Number.isFinite(base))return null;
+    const sightings=packet.sightings.filter(s=>{
+      if(!s||typeof s.obsDt!=='string'||!(/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?$/.test(s.obsDt)))return false;
+      const d=s.obsDt.slice(0,10),at=Date.parse(d+'T00:00:00Z');
+      if(!Number.isFinite(at)||new Date(at).toISOString().slice(0,10)!==d||at>base||base-at>7*86400000)return false;
+      return typeof s.speciesCode==='string'&&/^[a-z0-9-]+$/i.test(s.speciesCode)&&typeof s.comName==='string'&&s.comName.trim()&&
+        typeof s.subnational2Code==='string'&&/^US-MI-\d{3}$/.test(s.subnational2Code)&&s.obsValid!==false;
+    });
+    // An all-invalid source batch is not evidence of zero sightings.
+    if(packet.sightings.length&&!sightings.length)return null;
+    return sightings;
+  }
+  function renderNotableState(){
+    if(notableState!=='ready'){
+      markers.forEach(m=>map.removeLayer(m));markers=[];
+      document.getElementById('mapCount').textContent=notableState==='loading'?'Loading sightings...':'Sightings unavailable';
+      document.getElementById('feed').textContent=notableState==='loading'?'Loading sightings...':'Unable to load current sightings. Source data is unavailable.';
+      return;
+    }
+    const filtered=region==='US-MI'?all:all.filter(s=>regionOf(s.subnational2Code)===region);
+    renderFeed(filtered);plotMap(filtered);
+  }
+
 
   // -- Search --
   const searchEl = document.getElementById('search');
@@ -166,7 +194,7 @@
     markers=[];
     let ct=0;
     list.forEach(s=>{
-      if(!s.lat||!s.lng)return;
+      if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng)||s.lat<41||s.lat>49||s.lng< -91||s.lng> -82)return;
       ct++;
       markers.push(
         L.marker([s.lat,s.lng],{icon:dotIcon})
@@ -206,14 +234,14 @@
 
   // -- Load --
   fetch('/api/notable?region=US-MI&back=7')
-    .then(r=>r.json())
+    .then(r=>{if(!r.ok)throw Error('Notable source unavailable');return r.json();})
     .then(d=>{
-      all=d.sightings||[];
-      renderFeed(all);
-      plotMap(all);
+      const accepted=admitNotable(d);
+      if(accepted===null)throw Error('Notable source scope or observations unverified');
+      all=accepted;notableState='ready';renderNotableState();
     })
     .catch(()=>{
-      document.getElementById('feed').innerHTML='<p style="color:var(--text-mid)">Unable to load sightings.</p>';
+      all=[];notableState='unavailable';renderNotableState();
     });
 
   // -- Filters --
@@ -222,9 +250,7 @@
       document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
       region=btn.dataset.r;
-      const filtered=region==='US-MI'?all:all.filter(s=>regionOf(s.subnational2Code)===region);
-      renderFeed(filtered);
-      plotMap(filtered);
+      renderNotableState();
       const label=region==='US-MI'?'All Michigan':region==='UP'?'Upper Peninsula':region==='NLP'?'Northern Lower':'Southern Lower';
       document.getElementById('feedTitle').textContent='Notable Sightings: '+label;
     });
