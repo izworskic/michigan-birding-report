@@ -124,8 +124,9 @@
   // eBird observation dates are local civil dates, not the API response time.
   function admitNotable(packet,now=Date.now()){
     if(packet?.region!=='US-MI'||packet.back!==7||!Array.isArray(packet.sightings))return null;
-    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
-    const base=Date.parse(today+'T00:00:00Z');
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+    const base=Date.parse(parts.year+'-'+parts.month+'-'+parts.day+'T00:00:00Z');
+    if(!Number.isFinite(base))return null;
     const sightings=packet.sightings.filter(s=>{
       if(!s||typeof s.obsDt!=='string'||!(/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?$/.test(s.obsDt)))return false;
       const d=s.obsDt.slice(0,10),at=Date.parse(d+'T00:00:00Z');
