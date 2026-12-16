@@ -270,13 +270,16 @@
       font-size: 0.82rem;
     }
   </style>
+  <link rel="stylesheet" href="/bird-photo.css">
+  <link rel="stylesheet" href="/field.css">
+  <script src="/bird-photo.js"></script>
 </head>
 <body>
   <nav class="top-nav">
     <a href="/" class="nav-logo">MBR</a>
     <div class="nav-links">
       <a href="/">Home</a>
-      <a href="/saginaw-bay">Saginaw Bay</a>
+      <a href="/predictions">Plan a trip</a>
       <a href="/migration">Migration</a>
     </div>
   </nav>
@@ -314,7 +317,7 @@
     }
 
     // Give named legacy links an immediate title while the profile loads.
-    if (name) document.title = `${name} in Michigan: Michigan Birding Report`;
+    if (name && !seededIdentity.code) document.title = `${name} in Michigan: Michigan Birding Report`;
 
     function upsertMeta(selector, attribute, value) {
       let element = document.head.querySelector(selector);
@@ -329,6 +332,7 @@
     }
 
     function updateDocumentMetadata(species) {
+      if (seededIdentity.code) return; // Keep the server title, canonical and breadcrumb graph.
       const speciesName = species.comName;
       const scientific = species.sciName ? ` (${species.sciName})` : '';
       const title = `${speciesName} in Michigan: Michigan Birding Report`;
@@ -387,93 +391,67 @@
       });
     }
 
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const web = u => /^https:\/\//i.test(u || '') ? esc(u) : '';
+    window.BirdPhotos?.hydrate(document);
     let currentAudio = null;
-
     async function loadProfile() {
       const container = document.getElementById('pageContent');
       try {
-        const res = await fetch(`/api/species-profile?code=${code}&name=${encodeURIComponent(name)}&sci=${encodeURIComponent(sci)}`);
+        const res = await fetch('/api/species-profile?code='+encodeURIComponent(code)+'&view=field', {signal:AbortSignal.timeout(27000)});
         if (!res.ok) throw new Error('API ' + res.status);
         const d = await res.json();
-
         updateDocumentMetadata(d);
-
-        const imgSrc = d.image?.url || '/placeholder-bird.svg';
+        const marks = document.getElementById('marks');
+        if (marks && marks.textContent.startsWith('Check shape') && d.generatedBy === 'haiku') {
+          if (d.fieldMarks) marks.textContent = d.fieldMarks;
+          if (d.michiganStatus) document.getElementById('fieldAnswer').textContent = d.michiganStatus;
+          marks.insertAdjacentHTML('afterend','<small>AI-assisted status and identification</small><br>');
+        }
         const sightings = d.recentSightings || [];
         const photos = d.inatPhotos || [];
-
         container.innerHTML = `
-          <div class="species-hero">
-            <img class="species-hero-img" src="${imgSrc}" alt="${d.comName}" onerror="this.src='/placeholder-bird.svg'">
-            <div class="species-hero-info">
-              <a href="/" class="back">← Michigan Birding Report</a>
-              <h1>${d.comName}</h1>
-              <div class="species-sci">${d.sciName}</div>
-              <span class="status-badge">${d.season} ${new Date().getFullYear()}</span>
-              ${d.generatedBy === 'haiku' ? '<span class="status-badge">AI-Enhanced</span>' : ''}
-              <div class="right-now-box">
-                <div class="right-now-label">What's Happening Now</div>
-                ${d.rightNow || 'No current activity data available.'}
-              </div>
-            </div>
-          </div>
-
           <div class="map-section">
-            <h2>Recent Sightings Across Michigan</h2>
-            ${sightings.length ? `
-              <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:1rem">${sightings.length} report${sightings.length > 1 ? 's' : ''} in the past 30 days from eBird</p>
-              <div id="sightingsMap"></div>
-              <div class="sighting-list">
-                ${sightings.map(s => {
-                  const dt = new Date(s.obsDt?.replace(' ','T') || '');
-                  const now = new Date();
-                  const days = Math.floor((now - dt) / 86400000);
-                  let dateStr;
-                  if (days === 0) dateStr = 'Today';
-                  else if (days === 1) dateStr = 'Yesterday';
-                  else if (days < 7) dateStr = days + ' days ago';
-                  else dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-                  return `<div class="sighting-row">
-                    <span class="loc">${(s.locName||'').substring(0, 40)}</span>
-                    <span class="dt">${dateStr}</span>
-                    ${s.howMany ? `<span class="ct">${s.howMany}</span>` : ''}
-                  </div>`;
-                }).join('')}
-              </div>
-            ` : `<div style="padding:1.5rem;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px">
-              <p style="color:var(--text-mid);margin-bottom:0.5rem">No eBird reports for ${d.comName} in Michigan in the past 30 days.</p>
-              <p style="font-size:0.82rem;color:var(--text-light)">This species may not be present in Michigan during ${d.season}, or sightings may be underreported. Check the seasonal information below, or <a href="https://ebird.org/species/${code}" target="_blank" style="color:var(--forest)">view the full eBird species page</a> for historical data.</p>
-            </div>`}
+            <h2>Recent Michigan sightings</h2>
+            <p class="field-note">${d.coverage !== 'complete' ? 'Some eBird data are unavailable. ' : ''}${sightings.length ? 'Showing '+sightings.length+' dated reports from the last 30 days. Check access before visiting.' : 'No reports to display. This does not establish absence.'}</p>
+            ${sightings.length ? `<div class="field-map">
+              <div id="sightingsMap"></div><div class="sighting-list" tabindex="0" role="region" aria-label="Sighting dates and places">
+                ${sightings.map(s => `<div class="sighting-row">
+                  <span class="loc">${esc(s.locName || 'Michigan')}</span>
+                  <time class="dt">${esc(s.obsDt.slice(5,10).replace('-','/'))}</time>
+                </div>`).join('')}
+              </div></div>` : ''}
+            <a href="/counties">Explore all 83 counties →</a>
           </div>
-
+          ${d.generatedBy === 'haiku' ? '<p class="field-note">AI-assisted background · check current observations above</p>' : ''}
           <div class="profile-grid">
             <div class="profile-section">
               <h3>Michigan Status</h3>
-              <p>${d.michiganStatus || ''}</p>
+              <p>${esc(d.michiganStatus)}</p>
             </div>
             <div class="profile-section">
               <h3>Where to Find</h3>
-              <p>${d.whereToFind || ''}</p>
+              <p>${esc(d.whereToFind)}</p>
             </div>
             <div class="profile-section">
               <h3>Field Identification</h3>
-              <p>${d.fieldMarks || ''}</p>
+              <p>${esc(d.fieldMarks)}</p>
             </div>
             <div class="profile-section">
               <h3>Habitat</h3>
-              <p>${d.habitat || ''}</p>
+              <p>${esc(d.habitat)}</p>
             </div>
             <div class="profile-section">
               <h3>Nesting</h3>
-              <p>${d.nesting || ''}</p>
+              <p>${esc(d.nesting)}</p>
             </div>
             <div class="profile-section">
               <h3>Conservation</h3>
-              <p>${d.conservation || ''}</p>
+              <p>${esc(d.conservation)}</p>
             </div>
           </div>
 
-          ${d.funFact ? `<div class="fun-fact"><div class="fun-fact-box">${d.funFact}</div></div>` : ''}
+          ${d.funFact ? `<div class="fun-fact"><div class="fun-fact-box">${esc(d.funFact)}</div></div>` : ''}
 
           <div class="sounds-section">
             <h2>Listen</h2>
@@ -484,9 +462,9 @@
             <div class="map-section">
               <h2>Recent Photos from Michigan</h2>
               <div class="photos-row">
-                ${photos.map(p => `<a href="${p.inatUrl}" target="_blank" rel="noopener"><img src="${p.photoUrl}" alt="${d.comName}" loading="lazy" onerror="this.style.display='none'"></a>`).join('')}
+                ${photos.map(p => `<a href="${web(p.inatUrl)}" target="_blank" rel="noopener"><img src="${web(p.photoUrl)}" alt="${esc(d.comName)}" loading="lazy" onerror="this.style.display='none'"></a>`).join('')}
               </div>
-              <div class="photos-label">Photos from iNaturalist (CC licensed). Observers: ${photos.map(p => p.observer).join(', ')}</div>
+              <div class="photos-label">Photos from iNaturalist (CC licensed). Observers: ${photos.map(p => esc(p.observer)+" ("+esc(p.license)+")").join(', ')}</div>
             </div>
           ` : ''}
 
@@ -499,28 +477,26 @@
               </div>
               <a href="https://www.amazon.com/dp/B09GV5J647?tag=michigantrout-20" target="_blank" rel="noopener" class="btn btn-primary" style="white-space:nowrap">View on Amazon →</a>
             </div>
-            <p style="font-size:0.65rem;color:var(--text-mid);opacity:0.5;margin-top:0.75rem">As an Amazon Associate I earn from qualifying purchases.</p>
+            <p style="font-size:0.85rem;color:var(--text-mid);margin-top:0.75rem">As an Amazon Associate I earn from qualifying purchases.</p>
           </div>
         `;
 
         // Init map
-        if (sightings.length) initMap(sightings, d.comName);
+        if (sightings.length) {
+          try { initMap(sightings, d.comName); } catch { document.getElementById('sightingsMap').hidden = true; }
+        }
 
         // Load sounds
         loadSounds(d.sciName || sci);
 
       } catch (err) {
-        container.innerHTML = `<div class="loading-page">
-          <p>Error loading species profile.</p>
-          <p style="font-size:0.8rem;opacity:0.6">${err.message}</p>
-          <a href="/" class="btn btn-outline">Return Home</a>
-        </div>`;
+        container.innerHTML = '<p class="field-wait">Live profile unavailable. <a href="https://ebird.org/region/US-MI">Check eBird</a> or <button onclick="location.reload()">retry</button>.</p>';
       }
     }
 
     function initMap(sightings, comName) {
       const validPts = sightings.filter(s => s.lat && s.lng);
-      if (!validPts.length) return;
+      if (!validPts.length || !window.L) { document.getElementById('sightingsMap').hidden=true; return; }
 
       const map = L.map('sightingsMap', {
         scrollWheelZoom: false,
@@ -541,14 +517,14 @@
       validPts.forEach(s => {
         const dt = new Date(s.obsDt?.replace(' ','T') || '');
         const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        L.marker([s.lat, s.lng], { icon: goldIcon })
+        L.marker([s.lat, s.lng], { icon: goldIcon, title: String(s.locName || comName) })
           .addTo(map)
-          .bindPopup(`<b>${comName}</b><br>${s.locName || ''}<br>${dateStr}${s.howMany ? ' · ' + s.howMany : ''}`);
+          .bindPopup(`<b>${esc(comName)}</b><br>${esc(s.locName)}<br>${dateStr}${s.howMany ? ' · ' + esc(s.howMany) : ''}`);
       });
 
       if (validPts.length > 1) {
         const bounds = L.latLngBounds(validPts.map(s => [s.lat, s.lng]));
-        map.fitBounds(bounds, { padding: [30, 30] });
+        map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
       } else {
         map.setView([validPts[0].lat, validPts[0].lng], 10);
       }
@@ -572,14 +548,14 @@
 
         container.innerHTML = data.recordings.map((r, i) => `
           <div class="sound-card">
-            <button class="sound-play" onclick="toggleAudio(${i}, '${r.audioUrl}')">
+            <button class="sound-play" aria-label="Play or pause recording ${i+1}" onclick="toggleAudio(${i})">
               <svg width="18" height="18" viewBox="0 0 24 24" id="playIcon${i}"><polygon points="6,4 20,12 6,20"/></svg>
             </button>
             <div class="sound-info">
-              <div class="type">${r.type || 'Song'} · ${r.duration || ''}</div>
-              <div class="meta">${r.location || ''} · ${r.recordist || ''} · ${r.license || ''}</div>
+              <div class="type">${esc(r.type || 'Song')} · ${esc(r.duration || '')}</div>
+              <div class="meta">${esc(r.location || '')} · ${esc(r.recordist || '')} · ${esc(r.license || '')}</div>
             </div>
-            <audio id="audio${i}" src="${r.audioUrl}" preload="none"></audio>
+            <audio id="audio${i}" src="${web(r.audioUrl)}" preload="none"></audio>
           </div>
         `).join('');
       } catch (err) {

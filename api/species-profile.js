@@ -33,7 +33,9 @@ function getSeason() {
 
 module.exports = async (req, res) => {
   try {
-    const { code, name, sciName } = await resolveSpeciesIdentity(req.query, getTaxonomy);
+    const { code, name, sciName } = req.query.view === 'field'
+      ? await resolveSpeciesIdentity({code: req.query.code}, getTaxonomy)
+      : await resolveSpeciesIdentity(req.query, getTaxonomy);
 
     const season = getSeason();
     const cacheKey = `birding:profile:${code}:${season}`;
@@ -68,7 +70,7 @@ module.exports = async (req, res) => {
 
     // ALWAYS fetch images and sightings fresh (never cached with profile)
     const [image, recentSightings, inatPhotos] = await Promise.all([
-      getBestImage(code, name),
+      req.query.view === 'field' ? null : getBestImage(code, name, sciName),
       getRecentSightings(code),
       getINatPhotos(sciName || name, { perPage: 4 }).catch(() => []),
     ]);
@@ -81,7 +83,8 @@ module.exports = async (req, res) => {
       season,
       image,
       inatPhotos,
-      recentSightings,
+      recentSightings: recentSightings.rows,
+      coverage: recentSightings.coverage,
       cached: !!profile?.generatedBy,
     });
   } catch (err) {
@@ -97,10 +100,12 @@ async function getRecentSightings(speciesCode) {
   try {
     // Query BOTH endpoints and merge - notable sightings often don't appear
     // in the regular species endpoint for rare birds
-    const [speciesObs, notableObs] = await Promise.all([
-      getSpeciesObservations('US-MI', speciesCode, { back: 30 }).catch(() => []),
-      getNotableSightings('US-MI', { back: 14, maxResults: 50 }).catch(() => []),
+    const results = await Promise.allSettled([
+      getSpeciesObservations('US-MI', speciesCode, { back: 30 }),
+      getNotableSightings('US-MI', { back: 14, maxResults: 50 }),
     ]);
+    const [speciesObs, notableObs] = results.map(r => Array.isArray(r.value) ? r.value : []);
+    const coverage = results.every(r => Array.isArray(r.value)) ? 'complete' : 'partial';
 
     // Filter notable to just this species
     const notableForSpecies = (notableObs || []).filter(o => o.speciesCode === speciesCode);
@@ -108,25 +113,31 @@ async function getRecentSightings(speciesCode) {
     // Merge and deduplicate by location+date
     const all = [...(speciesObs || []), ...notableForSpecies];
     const seen = new Map();
+    const now = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Detroit'});
     for (const o of all) {
+      const day = o?.obsDt?.slice(0,10);
+      const age = (Date.parse(now)-Date.parse(day))/86400000;
+      if (o?.speciesCode !== speciesCode || !Number.isInteger(age) || age < 0 || age >= 30 ||
+          new Date(day).toISOString().slice(0,10) !== day || o.obsValid === false) continue;
       const key = `${o.locId || o.locName}:${o.obsDt}`;
       if (!seen.has(key)) seen.set(key, o);
     }
 
-    return Array.from(seen.values())
+    const rows = Array.from(seen.values())
       .sort((a, b) => new Date(b.obsDt?.replace(' ', 'T') || 0) - new Date(a.obsDt?.replace(' ', 'T') || 0))
       .slice(0, 20)
       .map(o => ({
-        locName: o.locName,
+        locName: o.locationPrivate ? 'Private location' : o.locName,
         obsDt: o.obsDt,
         howMany: o.howMany || null,
-        lat: o.lat,
-        lng: o.lng,
-        locId: o.locId,
+        lat: o.locationPrivate ? null : o.lat,
+        lng: o.locationPrivate ? null : o.lng,
+        locId: o.locationPrivate ? null : o.locId,
         subnational2Code: o.subnational2Code,
       }));
+    return {rows,coverage};
   } catch (e) {
-    return [];
+    return {rows:[],coverage:'partial'};
   }
 }
 

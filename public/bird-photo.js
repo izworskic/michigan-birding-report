@@ -13,14 +13,14 @@
     el.replaceChildren();
     const photo=data&&data.photo;
     if(!photo || !photo.url || !/^https:\/\//.test(photo.url)){
-      const missing=document.createElement('span');missing.className='bird-photo-empty';
+      const missing=document.createElement('span');missing.className='bird-photo-empty failed';
       missing.textContent='Photo unavailable';el.appendChild(missing);return;
     }
     const img=document.createElement('img');
     img.className='bird-photo-img';img.loading='lazy';img.decoding='async';
     img.alt='Reference photograph of '+(el.dataset.name||'bird');
     img.src=photo.url;
-    img.onerror=()=>{img.remove();const fail=document.createElement('span');fail.className='bird-photo-empty';fail.textContent='Photo unavailable';el.prepend(fail);};
+    img.onerror=()=>{img.remove();const fail=document.createElement('span');fail.className='bird-photo-empty failed';fail.textContent='Photo unavailable';el.prepend(fail);};
     el.appendChild(img);
     const credit=document.createElement('a');credit.className='bird-photo-credit';
     const provenance=String(photo.sourceUrl||'');

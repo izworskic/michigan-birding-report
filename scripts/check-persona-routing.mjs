@@ -26,7 +26,7 @@ assert.ok(species.includes('<link rel="canonical" href="https://michiganbirdingr
 assert.ok(species.includes('id="speciesQuery"'), 'species finder missing');
 assert.ok(species.includes('Search any Michigan bird'), 'species task language missing');
 assert.ok(species.includes('/predictions?name='), 'arbitrary species search must hand off to existing intelligence tool');
-assert.equal((species.match(/href="\/species\//g)||[]).length, 15, 'existing highlighted species links must remain');
+assert.equal((species.match(/href="\/species\//g)||[]).length, 24, 'all highlighted species links must remain');
 
 const routerCopy = [...home.matchAll(/<span>([^<]+)<\/span>/g)].slice(0,4).map(m=>m[1]);
 assert.equal(routerCopy.length,4,'four concise intent descriptions required');

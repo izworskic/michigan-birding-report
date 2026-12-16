@@ -81,7 +81,7 @@
       <p>Live Michigan sightings, migration, and a fast path to where you want to bird.</p>
       <div class="bird-intent-grid" aria-label="Choose what you want to do">
         <a class="bird-intent" href="/counties" data-bird-intent="near-me"><strong>Birds near me</strong><span>Pick your county and see recent birds and hotspots.</span></a>
-        <a class="bird-intent" href="/predictions" data-bird-intent="today"><strong>Where should I bird today?</strong><span>Use weather, region, and recent activity to choose.</span></a>
+        <a class="bird-intent" href="/predictions" data-bird-intent="today"><strong>Where should I bird today?</strong><span>Find nearby stops by species, distance and weather.</span></a>
         <a class="bird-intent" href="/migration" data-bird-intent="migration"><strong>Track migration</strong><span>Tonight's setup, tomorrow morning, and what is moving.</span></a>
         <a class="bird-intent" href="/species" data-bird-intent="species"><strong>Find a bird</strong><span>Species profiles, photos, sounds, and Michigan sightings.</span></a>
       </div>

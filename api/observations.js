@@ -3,9 +3,11 @@
  * Supports Michigan regions (UP, NLP, SLP) or county codes
  */
 
-const { getRecentObservations, MI_REGIONS } = require('../lib/ebird');
+const { getRecentObservations, getHistoricObservations, MI_REGIONS } = require('../lib/ebird');
 
 module.exports = async (req, res) => {
+  if (req.query.mode==='history') return require('../lib/season').history(req,res,getHistoricObservations,getRecentObservations);
+  if (['plan','weather'].includes(req.query.mode)) return require('../lib/outing').outing(req,res);
   try {
     const region = req.query.region || 'US-MI';
     const back = parseInt(req.query.back) || 7;

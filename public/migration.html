@@ -34,7 +34,7 @@
       --mig-green:#184d36;
       --mig-green-2:#2d6a4f;
       --mig-cream:#f7f5ed;
-      --mig-gold:#b9842f;
+      --mig-gold:#815411;
       --mig-blue:#356f83;
       --mig-border:#d9dfd8;
     }
@@ -83,7 +83,7 @@
     .section-head { display:flex;justify-content:space-between;gap:1rem;align-items:flex-end;margin-bottom:.85rem; }
     .section-head h2 { font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.45rem);line-height:1;color:var(--mig-ink);margin:0; }
     .section-head p { max-width:600px;color:#617067;font-size:.86rem;line-height:1.45;margin:.3rem 0 0; }
-    .section-note { font-size:.72rem;color:#78857d; }
+    .section-note { font-size:.72rem;color:#485c51; }
 
     .steps { display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.2rem; }
     .step { padding:1rem 1rem .9rem;border:1px solid var(--mig-border);border-radius:8px;background:#fff; }
@@ -111,7 +111,7 @@
     @media(max-width:700px){.habitat-deck{grid-template-columns:minmax(0,1fr);gap:.65rem;padding:1rem}.departure-read{grid-column:auto;display:block}.departure-read a{display:inline-block;margin-top:.65rem}}
     @media(prefers-reduced-motion:reduce){.region-card{scroll-behavior:auto}}
     #migrationMap { height:380px;border:1px solid var(--mig-border);border-radius:9px;overflow:hidden;background:#edf1ea; }
-    .map-caption { font-size:.7rem;color:#78857d;margin-top:.35rem; }
+    .map-caption { font-size:.7rem;color:#485c51;margin-top:.35rem; }
 
     .region-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.9rem; }
     .region-card { padding:1rem;border:1px solid var(--mig-border);border-radius:8px;background:#fff;display:flex;flex-direction:column;gap:.55rem; }
@@ -186,7 +186,21 @@
       .section-head { display:block; }
     }
   </style>
-</head>
+<script defer src="/mi-counties.js"></script>
+<script defer src="/season.js"></script>
+<style>
+.footer-brand p{color:#415249}.error-box a,.footer p a,.mig-shell p a{text-decoration:underline}
+#season-guide{padding:clamp(16px,3vw,34px);scroll-margin-top:85px}
+#season-heading{font:normal clamp(27px,3vw,40px)/1.1 Georgia,serif;margin:6px 0 18px}
+#watch-form,#watch-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:14px}
+#watch-form label{font-weight:600;color:#204837}
+#watch-form select{display:block;font:16px system-ui;padding:10px;border:1px solid #80a296;background:white;color:#153936;width:100%;border-radius:4px}
+#watch-note{margin:15px 0;font-size:18px;line-height:1.5}
+#watch-data article{display:grid;padding:15px;background:#eff3e9;border-radius:5px;gap:6px}
+#watch-data a,#bar-link{font-weight:600;color:#154837;text-decoration:underline;text-underline-offset:3px}
+#watch-data a:first-child{font:bold 20px Georgia,serif}
+#watch-source{font-size:15px;color:#354b40;margin:12px 0}
+</style></head>
 <body>
   <nav class="top-nav">
     <a href="/" class="nav-logo">MBR</a>
@@ -194,7 +208,7 @@
       <a href="/">Home</a>
       <a href="/saginaw-bay">Saginaw Bay</a>
       <a href="/predictions">Predictions</a>
-      <a href="/migration" aria-current="page" style="color:var(--gold)">Migration</a>
+      <a href="/migration" aria-current="page" style="color:#18543c">Migration</a>
     </div>
   </nav>
 
@@ -205,6 +219,7 @@
       <p class="lead">Tonight’s movement setup → tomorrow morning’s best places → what Michigan birders are actually reporting. Built for both spring and fall migration.</p>
       <div class="hero-actions">
         <a class="hero-btn primary" href="https://dashboard.birdcast.info/region/US-MI" target="_blank" rel="noopener">Open Michigan BirdCast radar</a>
+        <a class="hero-btn" href="#season-guide">Birds by month</a>
         <a class="hero-btn" href="#where">Where should I bird tomorrow?</a>
       </div>
     </div>
@@ -259,7 +274,7 @@
           <button type="button" data-habitat="raptor" aria-pressed="false">Raptors &amp; hawk watch</button>
         </div>
         <div class="departure-read" role="status" aria-live="polite"><div><strong id="habitatResultTitle">Six Michigan migration corridors</strong><p id="habitatResultDetail">These choices are habitat-based, not a ranking of live migration intensity. Regional evidence loads below.</p></div><a href="#regionGrid">Read the field stops →</a></div>
-        <div id="habitatShortlist" class="habitat-shortlist" aria-label="Matching places to explore"></div>
+        <div id="habitatShortlist" role="group" class="habitat-shortlist" aria-label="Matching places to explore"></div>
       </div>
       <div id="migrationMap" aria-label="Map of Michigan migration focal regions"></div>
       <div id="mapUnavailable" class="map-unavailable" hidden>Map tiles are unavailable. The region list still includes source links, county bird reports and official visitor access.</div>
@@ -348,12 +363,24 @@
       </div>
     </section>
 
+    <section class="section card" id="season-guide" aria-labelledby="season-heading">
+      <div class="kicker">Michigan field calendar</div>
+      <h2 id="season-heading">What should I watch for this month?</h2>
+      <form id="watch-form">
+        <label>Where<select id="watch-county"><option value="">Michigan overview</option></select></label>
+        <label>Month<select id="watch-month"></select></label>
+      </form>
+      <p id="watch-note"></p>
+      <div id="watch-data" aria-live="polite"></div>
+      <p id="watch-source">Choose a county to compare three historical dates with the last seven days of reports.</p>
+      <a id="bar-link" href="https://ebird.org/barchart?r=US-MI">Weekly eBird history ↗</a>
+    </section>
     <section class="section" aria-labelledby="seasonTitle">
       <div class="section-head">
         <div>
-          <div class="kicker">One product, two peak seasons</div>
+          <div class="kicker">Timing your visit</div>
           <h2 id="seasonTitle">Michigan spring and fall migration</h2>
-          <p>The same page changes with the migration season, so this URL can build authority year after year instead of splitting spring and fall into competing pages.</p>
+          <p>Check recent local reports before you travel. Weather and latitude can shift these windows.</p>
         </div>
       </div>
       <div class="season-grid">
