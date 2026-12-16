@@ -301,6 +301,7 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/field-map.js"></script>
   <script>
   (function() {
     // Parse species info from URL: /species/kirwar?name=...&sci=...
@@ -310,6 +311,26 @@
     const code = seededIdentity.code || path.split('/species/')[1] || params.get('code');
     const name = seededIdentity.name || params.get('name') || '';
     const sci = seededIdentity.sciName || params.get('sci') || '';
+
+    const link = document.querySelector('.field-primary');
+    const county = params.get('county');
+    if (link && params.get('trip') === '1') {
+      // Rebuild this destination from allowed values, never a supplied URL.
+      const trip = new URLSearchParams();
+      if (/^\d{3}$/.test(county)) trip.set('county',county);
+      for (const id of ['when','radius','group','target','bird']) {
+        const value = params.get(id);
+        if (value) trip.set(id,value.slice(0,90));
+      }
+      const nearby = link.cloneNode(true);
+      nearby.removeAttribute('class');
+      if (trip.has('county')) nearby.href += '&county=' + county;
+      link.href = '/predictions?' + trip;
+      link.textContent = trip.has('county') ? 'Back to trip' : 'Back to planner';
+      if (!trip.has('bird') || trip.get('bird') !== code) link.after(nearby);
+    } else if (link && /^\d{3}$/.test(county)) {
+      link.href += '&county=' + county;
+    }
 
     if (!code) {
       document.getElementById('pageContent').innerHTML = '<div class="loading-page"><p>No species specified. <a href="/">Return home</a></p></div>';
@@ -495,17 +516,14 @@
     }
 
     function initMap(sightings, comName) {
-      const validPts = sightings.filter(s => s.lat && s.lng);
+      const validPts = sightings.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lng) && s.locId);
       if (!validPts.length || !window.L) { document.getElementById('sightingsMap').hidden=true; return; }
 
       const map = L.map('sightingsMap', {
         scrollWheelZoom: false,
       }).setView([44.3, -84.7], 6);
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_2y8f_1_1ee5e3a872c91d0ebf5d7b88', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        maxZoom: 16,
-      }).addTo(map);
+      FieldMap.tiles(map);
 
       const goldIcon = L.divIcon({
         className: '',

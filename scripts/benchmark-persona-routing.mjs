@@ -11,7 +11,7 @@ const checks = [
   ['species discovery', 15, species.includes('id="speciesQuery"') && species.includes('/predictions?name=')],
   ['concrete navigation', 10, home.includes("a.textContent='Today'") && home.includes('Where Should I Bird Today?')],
   ['search ownership preserved', 10, counties.includes('https://michiganbirdingreport.com/counties') && species.includes('https://michiganbirdingreport.com/species')],
-  ['mobile/accessibility', 5, home.includes('@media(max-width:720px)') && home.includes('aria-label="Choose what you want to do"')],
+  ['mobile/accessibility', 5, /@media\s*\(max-width:\s*720px\)/.test(fs.readFileSync('public/home.css','utf8')) && fs.readFileSync('public/index.html','utf8').includes('href=\"/home.css\"') && home.includes('aria-label="Choose what you want to do"')],
 ];
 
 const score = checks.reduce((n,[,w,pass])=>n+(pass?w:0),0);

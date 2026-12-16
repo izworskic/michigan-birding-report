@@ -60,14 +60,15 @@
     <a class="plan-link" href="/predictions" id="planCounty">Plan a local trip →</a>
   </div>
   <div class="county-content">
-    <div id="topHotspot"></div>
-    <div id="topHotspot"></div>
+    <div id="topHotspot" role="status"></div>
+    <div id="countyMap" aria-label="Reported species by location"></div>
+    <p class="county-jump"><a href="#countyBird">Find a species ↓</a> <a id="countySeason" href="/migration#season-guide">Seasonal reports →</a></p>
     <h2 style="font-family:var(--font-display);font-size:1.3rem;color:var(--forest-deep);margin-bottom:0.5rem">Neighboring Michigan counties</h2>
     <div class="nearby-counties" id="nearbyCounties"></div>
-    <p style="margin-bottom:16px"><a id="countySeason" href="/migration#season-guide">Compare past and recent county reports →</a></p>
-    <div id="countyMap"></div>
     <h2 style="font-family:var(--font-display);font-size:1.5rem;color:var(--forest-deep);margin-bottom:1rem">Recent Species</h2>
     <p class="bird-reference-note">Species portraits are representative photographs, not photos submitted with these eBird sightings. Photo credits and licenses appear below each image.</p>
+    <input id="countyBird" type="search" placeholder="Filter by bird or place" aria-label="Filter reports by bird or place">
+    <div id="speciesCount" role="status"></div>
     <div class="species-grid" id="speciesGrid">
       <div class="loading-state"><div class="loading-spinner"></div><p>Loading sightings...</p></div>
     </div>
@@ -82,6 +83,7 @@
   </div>
   <footer class="footer"><div class="footer-content"><div class="footer-brand"><h3>Michigan Birding Report</h3><p>Built by <a href="https://chrisizworski.com">Chris Izworski</a>, Bay City, Michigan. Chris is a <a href="https://chrisizworski.com/michigan-911-executive-director/">former Michigan 911 director</a>, <a href="https://chrisizworski.com/chris-izworski-trout-fishing/">avid Michigan outdoorsman</a>, and creator of the <a href="https://trout.chrisizworski.com">Michigan Trout Report</a>. Data from <a href="https://ebird.org">eBird</a>.</p></div></div></footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/field-map.js"></script>
   <script src="/bird-photo.js"></script>
   <script src="/mi-counties.js"></script>
   <script>
@@ -103,7 +105,7 @@
     document.getElementById('pageMeta').content = `Real-time bird sightings, species list, and hotspots for ${name} County, Michigan. Updated from eBird every 15 minutes.`;
     document.getElementById('canonical').href = `https://michiganbirdingreport.com/county/${fips}`;
     document.getElementById('countyName').textContent = `${name} County Birding`;
-    document.getElementById('countyLead').textContent = `Real-time bird sightings from eBird for ${name} County, Michigan`;
+    document.getElementById('countyLead').textContent = `Last 14 days · One recent eBird record per species`;
 
     document.getElementById('jsonLd').textContent = JSON.stringify({
       "@context":"https://schema.org","@type":"WebPage",
@@ -127,26 +129,49 @@
         const res = await fetch(`/api/observations?region=${code}&back=14&max=200`);
         if (!res.ok) throw new Error();
         const d = await res.json();
-        const obs = d.observations || [];
-        document.getElementById('spCount').textContent = d.speciesCount || obs.length;
-        const places = new Set(obs.map(o=>o.locId).filter(Boolean));
-        document.getElementById('obsCount').textContent = places.size || '–';
-        const latest = obs.map(o=>o.obsDt?.slice(0,10)).filter(Boolean).sort().pop();
+        if (d.region !== code || d.back !== 14 || !Array.isArray(d.observations)) throw Error();
+        const today = Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Detroit'}));
+        const obs = d.observations.filter(o => {
+          const date = o.obsDt?.slice(0,10);
+          const days = (today - Date.parse(date)) / 86400000;
+          return o.obsValid === true && days >= 0 && days < 14 && new Date(date).toISOString().slice(0,10) === date;
+        });
+        if (d.observations.length && !obs.length) throw Error();
+        document.getElementById('spCount').textContent = obs.length;
+        const pts = obs.filter(FieldMap.mappable);
+        const grouped = new Map();
+        for (const row of pts) {
+          if (!grouped.has(row.locId)) grouped.set(row.locId,[]);
+          grouped.get(row.locId).push(row);
+        }
+        document.getElementById('obsCount').textContent = grouped.size;
         const top = document.getElementById('topHotspot');
-        top.textContent = latest ? 'Latest report · '+ latest +' · One recent record per species over 14 days.' : 'No dated reports returned.';
-        const pts = obs.filter(o=>Number.isFinite(o.lat) && Number.isFinite(o.lng) && !o.locationPrivate);
+        const groups = [...grouped.values()];
+        for (const rows of groups) rows.sort((a,b)=>b.obsDt.localeCompare(a.obsDt));
+        const day = rows => rows[0].obsDt.slice(0,10);
+        const first = groups.sort((a,b)=>day(b).localeCompare(day(a)) || b.length-a.length)[0];
+        if (first) {
+          const place = document.createElement('h2');
+          place.textContent = first[0].locName.replaceAll('--',' · ');
+          const summary = document.createElement('p');
+          summary.textContent = first.length + ' species in this sample · Latest ' + FieldMap.dateLabel(first[0].obsDt);
+          const atStop = document.createElement('button');
+          atStop.type = 'button';
+          atStop.textContent = 'Birds at this spot ↓';
+          atStop.onclick = () => {
+            const input = document.getElementById('countyBird');
+            input.value = first[0].locName;
+            input.dispatchEvent(new Event('input'));
+            input.focus();
+            input.select();
+            input.scrollIntoView({block:'start'});
+          };
+          top.replaceChildren('Recent reports at a shared location',place,summary,atStop);
+        } else top.textContent = 'No shared locations to map for this sample.';
         try {
           if (!window.L || !pts.length) throw Error('Map unavailable');
           const map = L.map('countyMap', {scrollWheelZoom:false}).setView([lat,lng],9);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-            attribution:'© OpenStreetMap © CARTO',maxZoom:16
-          }).addTo(map);
-          const grouped = new Map();
-          for (const o of pts) {
-            const key = o.lat+','+o.lng;
-            if (!grouped.has(key)) grouped.set(key,[]);
-            grouped.get(key).push(o);
-          }
+          FieldMap.tiles(map);
           for (const group of grouped.values()) {
             const o = group[0];
             const popup = document.createElement('div');
@@ -155,11 +180,11 @@
             popup.append(title);
             for (const row of group) {
               const link = document.createElement('a');
-              link.href = '/species/'+encodeURIComponent(row.speciesCode);
+              link.href = '/species/'+encodeURIComponent(row.speciesCode)+'?county='+fips;
               link.textContent = row.comName;
               popup.append(document.createElement('br'),link);
             }
-            L.circleMarker([o.lat,o.lng],{radius:7,color:'#123e33',fillColor:'#ffcc61',fillOpacity:1})
+            L.marker([o.lat,o.lng],{title:o.locName,icon:L.divIcon({className:'report-pin',iconSize:[44,44],html:'<span></span>'})})
               .bindPopup(popup,{maxHeight:175}).addTo(map);
           }
           map.fitBounds(pts.map(o=>[o.lat,o.lng]),{padding:[20,20],maxZoom:10});
@@ -169,7 +194,7 @@
 
         // Species grid
         const grid = document.getElementById('speciesGrid');
-        if (!obs.length) { grid.innerHTML = '<p style="color:var(--text-mid)">No reports returned for the last 14 days. Birds may still be present.</p>'; return; }
+        if (!obs.length) { document.getElementById('countyBird').hidden=true; grid.innerHTML = '<p style="color:var(--text-mid)">No reports returned for the last 14 days. Birds may still be present.</p>'; return; }
 
         // Load only photographs that the visitor scrolls to. Images are
         // species reference portraits, not evidence photos of these reports.
@@ -179,15 +204,28 @@
           const ds = Number.isFinite(dt.getTime())?dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Date unavailable';
           const safeText=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
           return `<div class="sp-card">
-            ${window.BirdPhotos.slot(o)}
+            ${window.BirdPhotos?.slot(o)||''}
             <div>
-              <a class="bird-species-link" href="/species/${encodeURIComponent(o.speciesCode||'')}">${safeText(o.comName)}</a>
-              <div class="meta">${ds}${o.howMany ? ' · '+o.howMany : ''} · ${safeText(o.locationPrivate?'Private location':o.locName)}</div>
+              <a class="bird-species-link" href="/species/${encodeURIComponent(o.speciesCode||'')}?county=${fips}">${safeText(o.comName)}</a>
+              <div class="meta">${ds}${o.howMany ? ' · '+o.howMany : ''} · ${safeText(FieldMap.mappable(o)?o.locName:'Location withheld')}</div>
             </div>
           </div>`;
         }).join('');
-        window.BirdPhotos.hydrate(grid);
+        if (window.BirdPhotos) window.BirdPhotos.hydrate(grid);
+        const cards = [...grid.children];
+        document.getElementById('countyBird').oninput = event => {
+          const term = event.target.value.trim().toLowerCase();
+          let count = 0;
+          cards.forEach((card,i) => {
+            const row = obs[i];
+            const text = row.comName + ' ' + (FieldMap.mappable(row) ? row.locName : '');
+            card.hidden = !text.toLowerCase().includes(term);
+            if (!card.hidden) count++;
+          });
+          document.getElementById('speciesCount').textContent = term ? count + ' matching species' : '';
+        };
       } catch (e) {
+        document.getElementById('countyBird').hidden=true;
         document.getElementById('countyMap').hidden=true;
         document.getElementById('speciesGrid').innerHTML = '<p style="color:var(--text-mid)">Live sightings unavailable. Use the county notes or try again later.</p>';
       }

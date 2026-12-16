@@ -1,0 +1,480 @@
+:root {
+  --pine: #113e34;
+  --honey: #ffda85;
+  --text-light: #475e53;
+}
+body {
+  color: #172e2a;
+}
+.site-bar,
+.front-inner,
+.content {
+  max-width: 1160px;
+  padding: 0 24px;
+  margin: auto;
+}
+.site-bar,
+.site-bar nav,
+.front-inner,
+.actions,
+#find {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.site-bar {
+  justify-content: space-between;
+  min-height: 58px;
+}
+.site-bar a {
+  color: var(--pine);
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-bar .logo {
+  font:
+    bold 23px Georgia,
+    serif;
+  letter-spacing: 0.03em;
+}
+.front {
+  background: var(--pine);
+  color: white;
+}
+.front-inner {
+  justify-content: space-between;
+  padding-block: 30px;
+}
+.front h1 {
+  margin: 0;
+  color: white;
+  font:
+    normal clamp(30px, 4vw, 50px)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+#find {
+  gap: 0;
+  width: min(380px, 45%);
+}
+#find input,
+#find button,
+.actions a {
+  min-height: 46px;
+  border: 0;
+  padding: 0 15px;
+  font: 600 16px var(--font-body);
+  border-radius: 6px;
+}
+#find input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px 0 0 6px;
+  color: #102e27;
+  font-weight: 400;
+}
+#find button,
+.actions .plan {
+  background: var(--honey);
+  color: #142f26;
+  cursor: pointer;
+}
+#find button {
+  border-radius: 0 6px 6px 0;
+}
+:is(.site-bar, .front, #lead, .content) :focus-visible {
+  outline: 3px solid #2d7bcb;
+  outline-offset: 2px;
+}
+.filters,
+.bird-intent-grid,
+.feed {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.filters {
+  gap: 6px;
+  margin: 18px 0;
+}
+.filters button {
+  color: #16473a;
+  font-size: 16px;
+  min-height: 44px;
+}
+.filters .active {
+  background: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+.field-spread {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 4px 16px #10382e0d;
+}
+#lead {
+  background: var(--pine);
+  color: #e7f6ed;
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+#lead:has(.lead-photo) {
+  grid-template-columns: 1.2fr 1fr;
+}
+#lead h2,
+.feed-title {
+  font:
+    normal clamp(28px, 3.1vw, 42px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: inherit;
+  margin: 14px 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#lead a:not(.plan) {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#lead h2 a:not(.plan) {
+  text-decoration: none;
+}
+#lead h2 a:hover {
+  text-decoration: underline;
+}
+.overline {
+  color: var(--honey);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font:
+    700 12px/1.4 system-ui,
+    sans-serif;
+}
+.where {
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.when {
+  color: #d2e8de;
+  margin-top: 7px;
+  font-size: 15px;
+}
+.lead-photo {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.lead-photo :is(.bird-photo-slot, .bird-photo-img, .bird-photo-empty) {
+  width: 100%;
+}
+.lead-photo :is(.bird-photo-img, .bird-photo-empty) {
+  aspect-ratio: 4/5;
+  height: auto;
+  background: #234d41;
+  color: white;
+  border-radius: 8px;
+}
+.lead-photo:has(.failed) {
+  display: none;
+}
+#lead:has(.failed) {
+  grid-template-columns: 1fr;
+}
+.lead-photo::before {
+  content: 'Species photo';
+  font-size: 13px;
+  color: #d9e9dd;
+}
+.content .bird-photo-credit {
+  display: block;
+  max-width: 100%;
+  color: #425653;
+  font-size: 11px;
+  line-height: 1.25;
+}
+#lead .bird-photo-credit {
+  padding-top: 4px;
+  color: #d4ecdf;
+}
+.actions {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.actions a {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.actions .plan {
+  padding: 0 18px;
+}
+.map-wrap {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+}
+#map {
+  flex: 1;
+  min-height: 270px;
+  isolation: isolate;
+}
+.map-info {
+  padding: 8px 16px;
+  color: #374e43;
+  font-size: 14px;
+}
+.map-wrap:has([hidden]) {
+  min-height: auto;
+  align-self: center;
+}
+.bird-intent-grid {
+  margin: 22px 0 38px;
+  gap: 12px;
+}
+.bird-intent {
+  border-bottom: 2px solid #a6bfb0;
+  padding: 10px 2px;
+  color: var(--pine);
+}
+.bird-intent strong {
+  font:
+    bold 18px/1.2 Georgia,
+    serif;
+  display: block;
+}
+.bird-intent span {
+  display: block;
+  font-size: 15px;
+  color: #41574d;
+  margin-top: 5px;
+  line-height: 1.25;
+}
+.bird-intent:hover {
+  border-color: var(--pine);
+}
+.feed-title {
+  color: var(--pine);
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.feed-note {
+  margin-bottom: 16px;
+  color: #41574d;
+}
+.feed {
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 14px;
+}
+.f-card {
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  background: white;
+  padding: 15px;
+  border: 1px solid #dbe1d7;
+  border-radius: 8px;
+}
+.f-body {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.f-loc {
+  margin: 4px 0;
+}
+.f-when {
+  font-size: 14px;
+  color: #475e53;
+}
+.bird-species-link {
+  color: var(--pine);
+  font:
+    bold 19px Georgia,
+    serif;
+}
+.county-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.cond-strip {
+  border-left: 4px solid var(--pine);
+  padding: 12px 18px;
+  background: #e5eee5;
+  margin-top: 20px;
+}
+.content .county-footer,
+.content .ql p,
+.content .g-card p {
+  font-size: 15px;
+}
+.county-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.content .ql h3 {
+  font-size: 21px;
+}
+.footer-brand p,
+.footer-brand p a {
+  opacity: 1;
+  color: #415249;
+}
+@media (max-width: 970px) {
+  .field-spread {
+    grid-template-columns: 1fr;
+  }
+  .lead-photo {
+    max-width: 230px;
+    justify-self: end;
+  }
+  .lead-photo :is(.bird-photo-img, .bird-photo-empty) {
+    aspect-ratio: 1.32;
+  }
+  .bird-intent-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .map-wrap {
+    min-height: 0;
+  }
+  #map {
+    min-height: 240px;
+  }
+}
+@media (max-width: 720px) {
+  .site-bar,
+  .front-inner,
+  .content {
+    padding-inline: 14px;
+  }
+  .site-bar,
+  .site-bar nav {
+    gap: clamp(7px, 2.6vw, 15px);
+    min-height: 50px;
+  }
+  .site-bar .logo {
+    font-size: 18px;
+  }
+  .site-bar a {
+    font-size: clamp(12px, 3.45vw, 15px);
+  }
+  .front-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-block: 17px;
+  }
+  #find {
+    width: 100%;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    margin-block: 12px;
+  }
+  .filters button {
+    padding: 4px;
+    font-size: 15px;
+  }
+  #lead {
+    gap: 13px;
+    padding: 18px;
+  }
+  #lead:has(.lead-photo) {
+    grid-template-columns: 1.48fr 1fr;
+  }
+  #lead:has(.failed) {
+    grid-template-columns: 1fr;
+  }
+  #lead h2 {
+    margin: 8px 0;
+  }
+  .where {
+    font-size: 17px;
+  }
+  .when {
+    font-size: 14px;
+  }
+  .overline {
+    font-size: 11px;
+  }
+  .lead-photo {
+    grid-row: 1;
+    width: 100%;
+    align-self: start;
+  }
+  .lead-photo :is(.bird-photo-img, .bird-photo-empty) {
+    aspect-ratio: 1;
+  }
+  .actions {
+    grid-column: 1/-1;
+    gap: 18px;
+  }
+  .actions a {
+    justify-content: center;
+    flex: 1;
+  }
+  .actions .plan {
+    padding: 0 8px;
+  }
+  #map {
+    min-height: 208px;
+  }
+  .bird-intent-grid {
+    margin: 8px 0 30px;
+  }
+  .bird-intent strong {
+    font-size: 17px;
+  }
+  .feed-title {
+    font-size: 26px;
+  }
+}
+
+#map .featured span {
+  width: 21px;
+  height: 21px;
+  background: #ffbf47;
+  border: 3px solid var(--pine);
+  box-shadow: 0 0 0 4px #ffffffbb;
+}
+#lead:empty,
+.field-spread:has(#lead:empty) {
+  display: none;
+}
+.footer .county-footer {
+  font-size: 15px;
+}
+
+.lead-county {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.field-spread:has(#map[hidden]) {
+  grid-template-columns: 1fr;
+}
+.field-spread:has(#map[hidden]) .lead-photo {
+  max-width: 235px;
+  justify-self: end;
+}
+@media (max-width: 720px) {
+  #lead h2 {
+    text-wrap: wrap;
+  }
+  .lead-county {
+    display: none;
+  }
+}

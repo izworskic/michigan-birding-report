@@ -208,6 +208,7 @@
 
   <main class="planner">
     <div class="plan-wrap">
+      <noscript>Live results need JavaScript. <a href="/counties" style="color:white;text-decoration:underline">Browse all counties</a></noscript>
       <div class="plan-label">Michigan Birding Report &nbsp; / &nbsp; Trip planner</div>
       <h1>Where should I bird?</h1>
       <p>Compare recent eBird reports near a county center or your location.</p>
@@ -229,8 +230,8 @@
     <div id="trip-body"></div>
   </section>
   <h2 class="regional-title" id="regional">Around Michigan</h2>
-  <div id="predMap"></div>
-  <div class="pred-map-info">Notable sightings across Michigan this week: tap any dot for details</div>
+  <div id="predMap" aria-label="Statewide notable reports"></div>
+  <div class="pred-map-info">Statewide notable reports · Last 7 days · Tap a dot for details</div>
 
   <div class="predict-content">
     <div class="region-picker" id="regionPicker">
@@ -282,6 +283,7 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/field-map.js"></script>
   <script>
   (function() {
     let currentRegion = 'saginaw-bay';
@@ -408,35 +410,39 @@
       }
     };
 
-    // Check URL params for pre-filled bird name (from homepage search)
+    // Keep the optional research box in sync without skipping the trip form.
     const urlParams = new URLSearchParams(window.location.search);
-    const prefill = urlParams.get('name');
+    const prefill = urlParams.get('target') || urlParams.get('name');
     if (prefill) {
       document.getElementById('birdInput').value = prefill;
-      document.querySelector('.ask-section').scrollIntoView();
-      setTimeout(() => askAboutBird(), 500);
     }
 
     loadForecast(currentRegion);
 
-    // Predictions page sightings map
-    if (window.L && document.getElementById('predMap')) {
-      const pmap = L.map('predMap', {scrollWheelZoom:false}).setView([44.3,-84.7],6);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_2y8f_1_1ee5e3a872c91d0ebf5d7b88',{
-        attribution:'© OSM © CARTO',maxZoom:14
-      }).addTo(pmap);
-      const icon = L.divIcon({className:'',html:'<div style="width:10px;height:10px;background:#1a5c2a;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,0.2)"></div>',iconSize:[10,10],iconAnchor:[5,5]});
-      fetch('/api/notable?region=US-MI&back=7')
-        .then(r=>r.json())
-        .then(d=>{
-          (d.sightings||[]).forEach(s=>{
-            if(!s.lat||!s.lng)return;
-            L.marker([s.lat,s.lng],{icon})
-              .bindPopup(`<b>${s.comName}</b><br><span style="font-size:0.8rem;color:#555">${(s.locName||'').substring(0,30)}</span><br><a href="/species/${s.speciesCode}" style="font-size:0.75rem;color:#1a5c2a">Profile →</a>`)
-              .addTo(pmap);
-          });
-        }).catch(()=>{});
+    // Apply the same admission and location rules as the homepage.
+    const root = document.getElementById('predMap');
+    const info = document.querySelector('.pred-map-info');
+    function fallback(message) {
+      root.hidden = true;
+      const link = document.createElement('a');
+      link.href = '/#feedTitle';
+      link.textContent = 'See the Michigan report list →';
+      info.replaceChildren(message + ' ', link);
     }
+    async function statewide() {
+      if (!window.L) return fallback('Map unavailable.');
+      const response = await fetch('/api/notable?region=US-MI&back=7',{signal:AbortSignal.timeout(10000)});
+      if (!response.ok) throw Error();
+      const rows = FieldMap.admitNotable(await response.json());
+      if (!rows) throw Error();
+      const places = rows.filter(FieldMap.mappable);
+      if (!places.length) return fallback('No mappable reports this week.');
+      const map = L.map(root, {scrollWheelZoom:false});
+      FieldMap.tiles(map, () => fallback('Map unavailable.'));
+      places.forEach(row => FieldMap.pin(map, row));
+      map.fitBounds(places.map(row=>[row.lat,row.lng]), {padding:[26,26],maxZoom:9});
+    }
+    statewide().catch(() => fallback('Statewide reports unavailable.'));
   })();
   </script>
   

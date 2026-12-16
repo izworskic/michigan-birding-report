@@ -57,9 +57,9 @@ const choices = [...hub.matchAll(/<a href="\/species\/(\w+)">([^<]+)<\/a>/g)]
   .map(([, id, name]) => '<option data-code="' + id + '" value="' + name + '"></option>')
   .join('');
 assert(choices);
-write(
-  'predictions.html',
-  read('predictions.html').replace(
+for (const page of ['index.html', 'predictions.html']) write(
+  page,
+  read(page).replace(
     '<datalist id="bird-names"></datalist>',
     '<datalist id="bird-names">' + choices + '</datalist>',
   ),
