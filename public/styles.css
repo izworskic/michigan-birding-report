@@ -852,3 +852,93 @@ a:hover { color: var(--gold); }
   html { scroll-behavior:auto; }
   .filter-btn { transition:none; }
 }
+/* Observation dates belong to individual birds, even on shared pins. */
+.seen-date {
+  display: inline-block;
+  font: 600 15px/1.35 var(--font-body);
+  color: #345747;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.seen-date[data-age="today"] { color: #066142; }
+.seen-date[data-age="older"] { color: #8a4118; }
+#lead .seen-date { color: #ffe0a0; }
+.report-snapshot {
+  font: 400 14px/1.35 var(--font-body);
+  color: #42594f;
+  margin: 4px 0;
+}
+.report-snapshot:empty {display:none}
+#county-snapshot {margin: -12px 0 13px;}
+#trip-status .report-snapshot { flex-basis:100%; }
+.leaflet-popup:has(.sighting-popup) .leaflet-popup-content {
+  margin: 14px 19px 12px 15px;
+  max-width: min(245px, 66vw);
+}
+.sighting-popup {
+  font: 400 15px/1.27 var(--font-body);
+  overflow-wrap: anywhere;
+  color: #17372d;
+  min-width: min(185px, 55vw);
+}
+.sighting-popup strong, .sighting-popup > a:not(.observed-link) {
+  font-size: 16px;
+  font-weight: 600;
+  display: block;
+  margin-right: 4px;
+}
+.leaflet-container .sighting-popup a { color: #0b5746; text-underline-offset: 3px; }
+.sighting-popup > a:not(.observed-link) { text-decoration: underline; }
+.sighting-popup .observed-link {
+  display: block;
+  padding: 6px 0;
+  min-height: 44px;
+}
+.sighting-popup .observed-link > span:first-child {
+  display: block;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.sighting-popup .seen-date { font-size: 14px; }
+.sighting-popup .observed-link:focus-visible { outline: 2px solid #1c7758; outline-offset:-2px; }
+.sighting-popup button {
+  font: 600 15px/1.2 var(--font-body);
+  color: #0b5746;
+  min-height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.popup-birds {
+  max-height: 153px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.popup-birds > * { display: block; border-top: 1px solid #dfe6dc; padding: 6px 0; }
+#sightingsMap .popup-birds {max-height: 94px;}
+#stop-map .popup-birds {max-height: 103px;}
+.sighting-popup .span-dates {font-size: 14px; margin-top: 3px; color:#41594e;}
+.county-content #countyMap {height: clamp(375px,48vh,440px);}
+#pageContent .sighting-row .seen-date { text-align:right; flex:0 0 auto; }
+.trip-bird {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:0 8px;
+  border-top:1px solid #e0e6dd;
+  padding:5px 0;
+}
+.trip-bird a { min-height: 34px; }
+@media(max-width:600px){
+  #pageContent .sighting-row {display:block; padding:8px 10px;}
+  #pageContent .sighting-row .seen-date {display:block;text-align:left}
+  .trip-bird {display:block;padding:0 0 7px}
+  .trip-bird .seen-date {display:block}
+  .trip-bird a {min-height:0;}
+}

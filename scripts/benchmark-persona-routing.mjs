@@ -6,7 +6,7 @@ const species = fs.readFileSync('public/species/index.html','utf8');
 
 const checks = [
   ['task-first homepage', 30, ['Birds near me','Where should I bird today?','Track migration','Find a bird'].every(x=>home.includes(x))],
-  ['concise front door', 15, (home.match(/data-bird-intent=/g)||[]).length===4 && home.includes('Live notable sightings')],
+  ['concise front door', 15, (home.match(/data-bird-intent=/g)||[]).length===4 && home.includes('Notable sightings · Past 7 days')],
   ['county discovery', 15, counties.includes('id="countySearch"') && (counties.match(/href="\/county\//g)||[]).length===83],
   ['species discovery', 15, species.includes('id="speciesQuery"') && species.includes('/predictions?name=')],
   ['concrete navigation', 10, home.includes("a.textContent='Today'") && home.includes('Where Should I Bird Today?')],

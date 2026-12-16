@@ -38,7 +38,7 @@
 
   const el = id => document.getElementById(id);
   const safe = x => String(x ?? '').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const {admitNotable, mappable, dateLabel} = FieldMap;
+  const {admitNotable, mappable, stamp} = FieldMap;
   const specUrl = row => '/species/' + encodeURIComponent(row.speciesCode);
   const countyId = row => row.subnational2Code.slice(-3);
   const county = row => window.miCounties?.[countyId(row)]?.name;
@@ -131,10 +131,10 @@
     const plan = new URLSearchParams({bird:first.speciesCode, target:first.comName});
     if (local) plan.set('county',id);
     lead.innerHTML = `<div class="lead-text">
-      <div class="overline">Live notable sightings</div>
+      <div class="overline">Notable sightings · Past 7 days</div>
       <h2><a href="${specUrl(first)}">${safe(first.comName)}</a></h2>
       <p class="where">${safe(first.locName.replaceAll('--',' · '))}</p>
-      <p class="when">${local ? '<a href="/county/'+id+'">'+safe(local)+' County</a> · ':''}Reported ${dateLabel(first.obsDt)}</p>
+      <p class="when">${local ? '<a href="/county/'+id+'">'+safe(local)+' County</a> · ':''}${stamp(first.obsDt)}</p>
       <a class="lead-county" href="/counties">Choose your county →</a></div>
       <div class="lead-photo">${photo(first)}</div>
       <div class="actions">
@@ -158,7 +158,7 @@
     const places = list.filter(mappable);
     const first = places[0];
     const area = el('filters').querySelector('.active').textContent;
-    el('feedTitle').textContent = 'This week · ' + area;
+    el('feedTitle').textContent = 'Past 7 days · ' + area;
     if (first) {
       showLead(first);
     } else {
@@ -169,7 +169,7 @@
       <div class="f-body">
         <a class="bird-species-link" href="${specUrl(s)}">${safe(s.comName)}</a>
         <div class="f-loc">${mappable(s)?safe(s.locName):'Location withheld'}</div>
-        <div class="f-when">${dateLabel(s.obsDt)}${s.howMany?' · '+safe(s.howMany)+' reported':''}</div>
+        <div class="f-when">${stamp(s.obsDt)}${s.howMany?' · '+safe(s.howMany)+' reported':''}</div>
         ${county(s)?'<a class="county-link" href="/county/'+countyId(s)+'">'+safe(county(s))+' County →</a>':''}
       </div></article>`).join('') || 'No reports returned for this area. Birds may still be present.';
     if (window.BirdPhotos) window.BirdPhotos.hydrate(feed);
@@ -183,6 +183,7 @@
     .then(d=>{
       const accepted=admitNotable(d);
       if(accepted===null)throw Error('Notable source scope or observations unverified');
+      FieldMap.note(el('notable-snapshot'),d.updated);
       all=accepted.sort((a,b)=>b.obsDt.localeCompare(a.obsDt));notableState='ready';renderNotableState();
     })
     .catch(()=>{

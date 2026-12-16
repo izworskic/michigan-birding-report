@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michigan Birding Report by Chris Izworski: Real-Time Bird Sightings Map and Species Guide</title>
-  <meta name="description" content="Live bird sightings mapped across Michigan. Notable species alerts, Saginaw Bay hotspots, migration forecasts, and species profiles updated from eBird every 15 minutes.">
-  <meta property="og:title" content="Michigan Birding Report by Chris Izworski: Real-Time Sightings Map">
+  <title>Michigan Birding Report by Chris Izworski: Recent Bird Sightings Map and Species Guide</title>
+  <meta name="description" content="See which birds were spotted in Michigan and when. Explore dated eBird reports, Saginaw Bay hotspots, migration forecasts and species profiles.">
+  <meta property="og:title" content="Michigan Birding Report by Chris Izworski: Recent Sightings Map">
   <meta property="og:description" content="Recent notable Michigan bird reports and shared locations. Tap any dot to learn about the species.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://michiganbirdingreport.com">
@@ -111,12 +111,12 @@
         <div id="lead" aria-live="polite"></div>
         <div class="map-wrap">
           <div id="map" aria-label="Notable birds at shared locations"></div>
-          <div class="map-info" id="mapCount" role="status"></div>
+          <div class="map-info"><span id="mapCount" role="status"></span><div class="report-snapshot" id="notable-snapshot"></div></div>
         </div>
       </div>
       <div id="nextSteps"></div>
       <h2 class="feed-title" id="feedTitle">This week across Michigan</h2>
-      <p class="feed-note">Latest eBird report per species in this sample. Photos illustrate the species. Check access before visiting.</p>
+      <p class="feed-note">Each date is when a bird was seen. A recent sighting doesn’t guarantee the bird is still there. Photos illustrate the species.</p>
       <div class="feed" id="feed"></div>
       <div class="cond-strip" id="cond" hidden></div>
 
@@ -185,6 +185,6 @@
   <script src="/field-map.js"></script>
   <script src="/bird-photo.js"></script>
   <script src="/mi-counties.js"></script>
-  <script src="/app.js?v=20261216-field"></script>
+  <script src="/app.js?v=20261216-seen"></script>
 </body>
 </html>

@@ -429,17 +429,20 @@
           if (d.michiganStatus) document.getElementById('fieldAnswer').textContent = d.michiganStatus;
           marks.insertAdjacentHTML('afterend','<small>AI-assisted status and identification</small><br>');
         }
-        const sightings = d.recentSightings || [];
+        const raw = Array.isArray(d.recentSightings) ? d.recentSightings : [];
+        const sightings = raw.filter(s=>FieldMap.inWindow(s?.obsDt,30)).sort((a,b)=>b.obsDt.localeCompare(a.obsDt));
+        const incomplete = d.coverage !== 'complete' || raw.length !== sightings.length;
         const photos = d.inatPhotos || [];
         container.innerHTML = `
           <div class="map-section">
             <h2>Recent Michigan sightings</h2>
-            <p class="field-note">${d.coverage !== 'complete' ? 'Some eBird data are unavailable. ' : ''}${sightings.length ? 'Showing '+sightings.length+' dated reports from the last 30 days. Check access before visiting.' : 'No reports to display. This does not establish absence.'}</p>
+            <p class="field-note">${incomplete ? 'Some eBird data are unavailable. ' : ''}${sightings.length ? 'Showing '+sightings.length+' reports from the past 30 days. Dates show when the bird was seen. Check for newer reports before a trip.' : 'No reports to display. This does not establish absence.'}</p>
+            <div id="species-snapshot" class="report-snapshot"></div>
             ${sightings.length ? `<div class="field-map">
               <div id="sightingsMap"></div><div class="sighting-list" tabindex="0" role="region" aria-label="Sighting dates and places">
                 ${sightings.map(s => `<div class="sighting-row">
                   <span class="loc">${esc(s.locName || 'Michigan')}</span>
-                  <time class="dt">${esc(s.obsDt.slice(5,10).replace('-','/'))}</time>
+                  ${FieldMap.stamp(s.obsDt)}
                 </div>`).join('')}
               </div></div>` : ''}
             <a href="/counties">Explore all 83 counties →</a>
@@ -503,6 +506,7 @@
         `;
 
         // Init map
+        FieldMap.note(document.getElementById('species-snapshot'),d.updated);
         if (sightings.length) {
           try { initMap(sightings, d.comName); } catch { document.getElementById('sightingsMap').hidden = true; }
         }
@@ -532,13 +536,30 @@
         iconAnchor: [8, 8],
       });
 
-      validPts.forEach(s => {
-        const dt = new Date(s.obsDt?.replace(' ','T') || '');
-        const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        L.marker([s.lat, s.lng], { icon: goldIcon, title: String(s.locName || comName) })
-          .addTo(map)
-          .bindPopup(`<b>${esc(comName)}</b><br>${esc(s.locName)}<br>${dateStr}${s.howMany ? ' · ' + esc(s.howMany) : ''}`);
-      });
+      const places=new Map();
+      for(const s of validPts){
+        if(!places.has(s.locId)) places.set(s.locId,[]);
+        places.get(s.locId).push(s);
+      }
+      for(const group of places.values()){
+        const s=group[0];
+        const popup=document.createElement('div');
+        popup.className='sighting-popup';
+        const title=document.createElement('strong');
+        title.textContent=comName;
+        const list=document.createElement('div');
+        list.className='popup-birds';
+        for(const report of group){
+          const entry=document.createElement('div');
+          entry.innerHTML=FieldMap.stamp(report.obsDt);
+          if(report.howMany)entry.append(' · '+report.howMany);
+          list.append(entry);
+        }
+        popup.append(title,s.locName,list);
+        L.DomEvent.disableScrollPropagation(list);
+        L.marker([s.lat,s.lng],{icon:goldIcon,title:s.locName+', '+FieldMap.observation(s.obsDt).date})
+          .addTo(map).bindPopup(popup,{maxWidth:245}).on('popupopen',()=>FieldMap.refresh(popup));
+      }
 
       if (validPts.length > 1) {
         const bounds = L.latLngBounds(validPts.map(s => [s.lat, s.lng]));

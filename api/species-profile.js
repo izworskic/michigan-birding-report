@@ -83,6 +83,7 @@ module.exports = async (req, res) => {
       season,
       image,
       inatPhotos,
+      updated: new Date().toISOString(),
       recentSightings: recentSightings.rows,
       coverage: recentSightings.coverage,
       cached: !!profile?.generatedBy,
