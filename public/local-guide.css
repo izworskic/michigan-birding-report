@@ -1,0 +1,383 @@
+#local-guide,
+.lg-more {
+  overflow-wrap: anywhere;
+}
+#local-guide [hidden],
+.lg-more [hidden],
+#local-guide .field-actions a[hidden] {
+  display: none;
+}
+#local-guide .field-intro {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.2rem clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  padding-block: clamp(1.8rem, 3vw, 2.7rem);
+}
+#local-guide .species-sci {
+  margin: 0;
+  color: #d9e7dd;
+}
+#local-guide #portrait {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  margin: 0;
+}
+#local-guide #portrait img {
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  max-height: min(65vh, 540px);
+  border-radius: 0.3rem;
+}
+.lg-zoom {
+  position: relative;
+  display: block;
+}
+.lg-zoom img {
+  display: block;
+}
+.lg-zoom span {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--pine);
+  color: white;
+  font: 20px/1 system-ui;
+  padding: 0.35rem;
+  border-radius: 0.2rem;
+}
+#local-guide .field-intro h1 {
+  margin: 0.4rem 0 0.3rem;
+}
+#local-guide .lg-body {
+  min-width: 0;
+}
+#local-guide.lg-text .field-intro {
+  grid-template-columns: minmax(0, 47rem);
+  justify-content: center;
+}
+#local-guide h2,
+.lg-more h3,
+#local-guide h3 {
+  font:
+    normal 1.34rem/1.18 Georgia,
+    serif;
+  letter-spacing: -0.015em;
+}
+#local-guide h2 {
+  font-size: clamp(1.38rem, 2vw, 1.66rem);
+  color: #ffe2a4;
+}
+.lg-body p,
+.lg-more p {
+  font: 1.08rem/1.43 var(--font-body);
+  margin: 0.35rem 0;
+}
+#local-guide a:not(.field-primary) {
+  color: #f7f5e9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#local-guide a.field-overline {
+  color: #ffda85;
+  text-decoration: none;
+}
+.lg-photo figcaption {
+  margin-top: 0.45rem;
+  font: 0.8rem/1.25 var(--font-body);
+}
+#local-guide .lg-photo figcaption {
+  color: #e7eee8;
+}
+.lg-switch {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #618478;
+  margin: 0.75rem 0 0.95rem;
+}
+.lg-switch button,
+#lg-retry,
+#lg-large button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: 600 1rem/1.25 var(--font-body);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+}
+.lg-switch button {
+  border-bottom: 3px solid transparent;
+  flex: 1 1 auto;
+}
+.lg-switch [aria-pressed='true'] {
+  border-color: #ffda85;
+  color: #ffda85;
+}
+.lg-switch:not([hidden]) + .lg-pages .lg-prefix {
+  display: none;
+}
+.lg-pages section + section:not([hidden]) {
+  margin-top: 0.5rem;
+}
+#local-guide .lg-pages p {
+  color: #edf5ee;
+}
+#local-guide .lg-pages a {
+  font-size: 0.96rem;
+}
+.lg-local {
+  margin-top: 1.05rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.65rem;
+}
+.lg-local label {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#lg-county {
+  border: 1px solid #b0c6bd;
+  max-width: 100%;
+  min-width: 0;
+  background: #fcfbf6;
+  border-radius: 4px;
+  color: var(--pine);
+  font: 600 1rem var(--font-body);
+  padding: 0 0.5rem;
+  min-height: 44px;
+}
+#lg-result,
+#lg-retry {
+  grid-column: 1/-1;
+}
+#lg-result:empty {
+  display: none;
+}
+#lg-result p {
+  margin: 0.28rem 0;
+  line-height: 1.35;
+}
+#lg-result time,
+#lg-result .lg-alert {
+  color: #ffda85;
+  font-weight: bold;
+}
+#lg-result .lg-small {
+  color: #deebe1;
+  font-size: 0.94rem;
+}
+#lg-result a,
+#lg-retry,
+#local-guide .lg-pages a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+#lg-retry {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#local-guide .field-actions {
+  margin-top: 0.9rem;
+  gap: 0.65rem 1.35rem;
+}
+#local-guide :focus-visible,
+.lg-more :focus-visible {
+  outline: 3px solid #eaa632;
+  outline-offset: 3px;
+}
+.lg-more {
+  max-width: 1184px;
+  margin: 1rem auto 0;
+  padding: 0 min(5vw, 32px);
+  color: var(--pine);
+}
+.lg-more details {
+  border-block: 1px solid #bbcbc2;
+}
+.lg-more summary {
+  font:
+    1.3rem/1.3 Georgia,
+    serif;
+  cursor: pointer;
+  padding: 0.95rem 0;
+}
+.lg-more summary span {
+  display: inline-block;
+  margin-left: 0.8rem;
+  color: #225c48;
+  font: 600 1rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lg-more a {
+  color: #13583e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lg-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.85rem, 3vw, 2rem);
+  margin: 1rem auto;
+  max-width: 920px;
+}
+.lg-pair h3 {
+  margin-top: 0.75rem;
+}
+.lg-pair img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.35;
+  object-fit: contain;
+  background: #e7e7dc;
+}
+.lg-more details > p:last-child {
+  margin-bottom: 1.2rem;
+}
+.lg-source {
+  display: inline-block;
+  margin-top: 0.7rem;
+}
+#lg-large {
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--bg);
+  color: var(--pine);
+  margin: auto;
+  max-width: 95vw;
+  padding: 0.75rem;
+}
+#lg-large::backdrop {
+  background: #08251ee8;
+}
+#lg-large button {
+  display: block;
+  margin: 0 0 0.5rem auto;
+  background: var(--pine);
+  color: white;
+  border-radius: 0.25rem;
+}
+#lg-large img {
+  display: block;
+  width: min(85vw, 720px);
+  max-height: 65vh;
+  object-fit: contain;
+  margin-bottom: 0.6rem;
+}
+@media (max-width: 940px) {
+  .lg-local {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  #local-guide .field-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 33%);
+    align-items: center;
+    gap: 1rem 0.65rem;
+    padding: 1.2rem 5vw;
+  }
+  #local-guide .lg-body {
+    grid-column: 1/-1;
+  }
+  #local-guide #portrait {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #local-guide #portrait img {
+    max-height: 190px;
+  }
+  #local-guide .field-intro h1 {
+    font-size: clamp(2.14rem, 9.2vw, 3.1rem);
+  }
+  #local-guide .field-overline {
+    font-size: 0.71rem;
+  }
+  #local-guide .lg-photo figcaption {
+    font-size: 0.78rem;
+  }
+  .lg-switch button {
+    padding-inline: 0.35rem;
+  }
+  .lg-pair p {
+    font-size: 1rem;
+  }
+  .lg-pair img {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 450px) {
+  .lg-more summary span {
+    display: block;
+    margin-left: 1.2rem;
+  }
+}
+@media (max-width: 330px) {
+  #local-guide .field-intro,
+  .lg-pair {
+    grid-template-columns: 1fr;
+  }
+  #local-guide #portrait {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  #local-guide #portrait .lg-zoom span {
+    font-size: 1rem;
+    padding: 0.2rem;
+    top: 3px;
+    left: 3px;
+  }
+  #local-guide #portrait img {
+    max-height: 132px;
+  }
+}
+#local-guide .lg-local select:focus-visible {
+  outline-offset: 2px;
+}
+#local-guide .field-actions + .lg-switch {
+  margin-top: 1.4rem;
+}
+/* Keep the header in flow as text grows and allow long controls to wrap. */
+body:has(#local-guide) .top-nav {
+  position: relative;
+  flex-wrap: wrap;
+}
+body:has(#local-guide) #local-guide .field-intro {
+  margin-top: 0;
+}
+body:has(#local-guide) #pageContent .btn {
+  white-space: normal !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#local-guide,
+.lg-more {
+  container-type: inline-size;
+}
+@container (max-width:19rem) {
+  #local-guide .field-intro,
+  .lg-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #local-guide #portrait {
+    grid-area: auto;
+    max-width: 11rem;
+  }
+  .lg-local {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-switch button {
+    flex-basis: 45%;
+  }
+  #local-guide .field-intro h1 {
+    font-size: min(2.2rem, 15vw);
+  }
+}

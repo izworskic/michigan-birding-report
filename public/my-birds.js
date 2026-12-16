@@ -373,4 +373,6 @@
     if (e.persisted) restore();
   });
   restore();
+  // Only the two local guides reuse the county validator. No check or follow list leaves this closure.
+  if (document.getElementById('local-guide')) window.BirdCheck = { sample, savedCounty: () => state.county };
 })();
