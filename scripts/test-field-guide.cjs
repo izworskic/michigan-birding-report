@@ -103,6 +103,34 @@ try {
     assert(html.includes('href="/predictions?bird=' + code + '&amp;target='));
     if (other) assert(html.includes('href="/species/' + other + '"'));
   }
+  const oriole = read('species/balori/index.html');
+  for (const term of [
+    'Late April through May',
+    'July through August',
+    'Orchard Oriole',
+    'ori-county',
+    'ori-history',
+    'ori-retry',
+    'Daniel Z',
+    'CC0',
+    'CC BY',
+  ]) {
+    assert(oriole.includes(term), term);
+  }
+  assert(!read('species/amerob/index.html').includes('/oriole.js'));
+  const { historic } = require('../public/oriole');
+  const days = [
+    { date: '2026-12-15', birds: ['balori'] },
+    { date: '2025-05-15', birds: ['baleag'] },
+    { date: '2024-05-15', birds: null },
+    { date: '2023-05-15', birds: ['balori'] },
+  ];
+  const matches = (month) => historic({ days }, 2026, month).map((row) => row.seen);
+  assert.deepEqual(matches(5), [true, null, false]);
+  assert.deepEqual(matches(8), [null, null, null]);
+  days[1].birds = [];
+  days.push(days[3]);
+  assert.deepEqual(matches(5), [null, null, null]);
   assert.equal((read('predictions.html').match(/<option data-code=/g) || []).length, 24);
   for (const file of ['trip.js', 'season.js', 'mi-counties.js']) new Function(read(file));
 } finally {
