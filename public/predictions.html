@@ -208,7 +208,7 @@
 
   <main class="planner">
     <div class="plan-wrap">
-      <noscript>Live results need JavaScript. <a href="/counties" style="color:white;text-decoration:underline">Browse all counties</a></noscript>
+      <noscript>Sighting reports need JavaScript. <a href="/counties" style="color:white;text-decoration:underline">Browse all counties</a></noscript>
       <div class="plan-label">Michigan Birding Report &nbsp; / &nbsp; Trip planner</div>
       <h1>Where should I bird?</h1>
       <p>Compare recent eBird reports near a county center or your location.</p>
@@ -433,10 +433,15 @@
       if (!window.L) return fallback('Map unavailable.');
       const response = await fetch('/api/notable?region=US-MI&back=7',{signal:AbortSignal.timeout(10000)});
       if (!response.ok) throw Error();
-      const rows = FieldMap.admitNotable(await response.json());
+      const packet = await response.json();
+      const rows = FieldMap.admitNotable(packet);
       if (!rows) throw Error();
       const places = rows.filter(FieldMap.mappable);
       if (!places.length) return fallback('No mappable reports this week.');
+      const status = document.createElement('div');
+      status.className='report-snapshot';
+      FieldMap.note(status,packet.updated);
+      info.append(status);
       const map = L.map(root, {scrollWheelZoom:false});
       FieldMap.tiles(map, () => fallback('Map unavailable.'));
       places.forEach(row => FieldMap.pin(map, row));

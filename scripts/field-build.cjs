@@ -13,7 +13,11 @@ function fieldNotes(s) {
   assert(note, 'Original field notes must be preserved');
   return note
     .replaceAll('color:var(--text-light)', 'color:#44554a')
-    .replace('below this section', 'above')
+    .replaceAll('below this section', 'above')
+    .replace(', updated every 15 minutes.', '.')
+    .replace('The live sightings feed above pulls the most recent eBird reports from the past 14 days and is the right reference for planning a current trip.', 'The list above shows one eBird record per species from the past 14 days.')
+    .replace(/The interactive map, statistics, and recent species list above pull live data[^<]+?within 15 minutes of public release\./,
+      'A map pin can include birds seen on different days. “Seen” gives the observation date for each bird. The report snapshot shows when this site assembled the list. There can be a delay before a sighting appears.')
     .replace('The sightings table above', 'The sightings list above');
 }
 for (const code of fs
@@ -28,7 +32,9 @@ for (const code of fs
 }
 for (const [id, c] of Object.entries(counties)) {
   const f = 'county/' + id + '/index.html',
-    src = read(f);
+    src = read(f)
+      .replaceAll('Real-time bird sightings, species list, and hotspots', 'Dated eBird sightings, species list, and hotspots')
+      .replaceAll(' Updated from eBird every 15 minutes.', '');
   const near = c.near
     .map((n) => '<a class="nearby-link" href="/county/' + n + '">' + counties[n].name + ' County</a>')
     .join(' ');

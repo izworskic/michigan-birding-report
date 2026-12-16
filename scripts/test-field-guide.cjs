@@ -87,6 +87,8 @@ try {
       assert(html.includes('href="/county/' + neighbor + '"'));
     }
     assert(!html.includes('const NEARBY'));
+    assert(html.includes('id="county-snapshot"') && html.includes('FieldMap.datedLink('));
+    assert.doesNotMatch(html, /within 15 minutes of public release|every 15 minutes|live sightings feed/i);
   }
   const hub = read('species/index.html');
   assert.equal(Object.keys(notes).length, 24);

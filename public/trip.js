@@ -33,7 +33,7 @@
       next.set('target', name);
       if (birdCodes.has(name.toLowerCase())) next.set('bird', birdCodes.get(name.toLowerCase()));
     }
-    returnQuery = '?trip=1&amp;' + esc(next.toString());
+    returnQuery = '?trip=1&' + next.toString();
     history.replaceState(null, '', '/predictions?' + next);
   }
   let coords,
@@ -177,15 +177,34 @@
         });
         const link = document.createElement('a');
         link.href = '#stop-' + i;
-        link.textContent = p.name + ' →';
+        link.textContent = p.name.replaceAll('--', ' · ') + ' →';
+        const popup = document.createElement('div');
+        popup.className = 'sighting-popup';
+        popup.append(link);
+        const list = document.createElement('div');
+        list.className = 'popup-birds';
+        for (const bird of p.birds) {
+          list.append(
+            FieldMap.datedLink(
+              { comName: bird.name, obsDt: bird.date },
+              '/species/' + encodeURIComponent(bird.code) + returnQuery,
+            ),
+          );
+        }
+        L.DomEvent.disableScrollPropagation(list);
+        popup.append(list);
         const pin = L.marker(pts[i], { icon, title: i + 1 + '. ' + p.name })
           .addTo(map)
-          .bindPopup(link, {
-          maxWidth: Math.min(265,Math.max(130,el.clientWidth-165)),
-          autoPanPaddingTopLeft: [50,58], autoPanPaddingBottomRight: [12,24],
-        });
+          .bindPopup(popup, {
+            maxWidth: Math.min(250, Math.max(150, el.clientWidth - 110)),
+            autoPanPaddingTopLeft: [50, 58],
+            autoPanPaddingBottomRight: [12, 24],
+          });
         pins.push(pin);
-        pin.on('popupopen', () => select(i));
+        pin.on('popupopen', () => {
+          FieldMap.refresh(popup);
+          select(i);
+        });
         const show = byId('stop-' + i).querySelector('.spot-map');
         show.onclick = () => {
           select(i);
@@ -217,30 +236,24 @@
     }
   }
   function card(p, i) {
-    const birds = p.birds
-      .slice(0, 5)
-      .map(
-        (b) => '<a href="/species/' + encodeURIComponent(b.code) + returnQuery + '">' + esc(b.name) + '</a>',
-      )
-      .join(', ');
+    const rows = p.birds.map(
+      (b) =>
+        '<div class="trip-bird"><a href="/species/' +
+        encodeURIComponent(b.code) +
+        esc(returnQuery) +
+        '">' +
+        esc(b.name) +
+        '</a>' +
+        FieldMap.stamp(b.date) +
+        '</div>',
+    );
+    const birds = rows.slice(0, 3).join('');
     const extra =
-      p.count > 5
-        ? '<details><summary>All ' +
-          p.count +
-          ' species</summary>' +
-          p.birds
-            .map(
-              (b) =>
-                '<div>' +
-                esc(b.date) +
-                ' · <a href="/species/' +
-                encodeURIComponent(b.code) +
-                returnQuery +
-                '">' +
-                esc(b.name) +
-                '</a></div>',
-            )
-            .join('') +
+      rows.length > 3
+        ? '<details><summary>See ' +
+          (rows.length - 3) +
+          ' more species</summary>' +
+          rows.slice(3).join('') +
           '</details>'
         : '';
     return (
@@ -250,21 +263,16 @@
       (i + 1) +
       ' &nbsp; / &nbsp; ' +
       p.distance +
-      ' MI &nbsp; · &nbsp; REPORTED ' +
-      new Date(p.birds[0].date + 'T12:00Z').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        timeZone: 'UTC',
-      }) +
+      ' MI · ' +
+      p.count +
+      ' species' +
       '<button class="spot-map" type="button" aria-label="Show stop ' +
       (i + 1) +
       ' on map">Show map</button></div>' +
       '<h3>' +
       esc(p.name.replaceAll('--', ' · ')) +
-      '</h3><p>' +
-      (p.count === 1 ? 'Reported bird · ' : p.count + ' species · ') +
+      '</h3>' +
       birds +
-      '</p>' +
       extra +
       '<div class="weather" role="status">' +
       (i ? '<button type="button" class="check-weather">Check viewing hours</button>' : '') +
@@ -303,7 +311,12 @@
     try {
       const result = await fetch('/api/observations?' + q, { signal: AbortSignal.timeout(11500) });
       if (!result.ok) throw Error();
-      const { partial, stops, day } = await result.json();
+      const { partial, stops, day, updated } = await result.json();
+      if (
+        !Array.isArray(stops) ||
+        stops.some((s) => !s.birds?.length || s.birds.some((b) => !FieldMap.inWindow(b.date, 7)))
+      )
+        throw Error();
       if (version !== current) return;
       if (day !== dates(new Date(), 'today')[0]) throw Error();
       const area = start.value === 'near' ? 'Your location' : start.selectedOptions[0].text;
@@ -325,6 +338,10 @@
         start.focus({ preventScroll: true });
       };
       status.append(edit);
+      const snapshot = document.createElement('div');
+      snapshot.className = 'report-snapshot';
+      FieldMap.note(snapshot, updated);
+      status.append(snapshot);
       if (!stops.length) {
         body.innerHTML =
           '<p>No matching hotspot reports in this seven-day sample. Try a larger radius or clear the bird name. Birds may still be present.</p>';
@@ -347,7 +364,7 @@
       byId('trip-results').scrollIntoView({ block: 'start' });
     } catch {
       if (version === current)
-        status.textContent = 'Live reports unavailable. Try again or check the regional map below.';
+        status.textContent = 'Recent reports unavailable. Try again or check the regional map below.';
     }
   };
   if (start.value) form.requestSubmit();

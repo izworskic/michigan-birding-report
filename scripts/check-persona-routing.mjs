@@ -15,7 +15,7 @@ for (const href of ['/counties','/predictions','/migration','/species']) {
   assert.ok(home.includes(`href="${href}"`), `homepage missing route: ${href}`);
 }
 assert.ok(home.includes("a.textContent='Today'"), 'homepage nav should translate Predict into Today');
-assert.ok(home.includes("Live notable sightings"), 'live sightings should remain immediately after task router');
+assert.ok(home.includes("Notable sightings · Past 7 days"), 'Dated sightings should remain immediately after task router');
 
 assert.ok(counties.includes('<link rel="canonical" href="https://michiganbirdingreport.com/counties">'), 'county canonical changed');
 assert.ok(counties.includes('id="countySearch"'), 'county finder missing');
