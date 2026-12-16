@@ -7,6 +7,7 @@ const pages = {
   privacy: ['Privacy policy', `
 <p>Chris Izworski publishes Michigan Birding Report. You can read the report without creating an account. This policy covers michiganbirdingreport.com. Linked sites have their own privacy practices.</p>
 <h2>When you check a report</h2>
+<p>If you use My Michigan Birds, this browser stores your selected county, followed birds and, when you mark a check, species codes, sighting dates and check and report times. These choices stay in local storage until you change them or clear them in <a href="/#my-birds">My birds &amp; settings</a> or your browser. The home page requests a report for your saved county and may load bird photos. Your comparison happens on your device.</p>
 <p>Our host, Vercel, receives your IP address, browser details, requested address and time to deliver pages and diagnose errors. Requests may reveal the county, bird or hotspot you look up. A county you select does not necessarily indicate where you live.</p>
 <p>Google Analytics uses cookies and device identifiers to measure page visits, referral sources and engagement. Google may derive an approximate area from your connection. You can use the <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out add-on</a>.</p>
 <h2>Advertising and cookies</h2>

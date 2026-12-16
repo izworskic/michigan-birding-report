@@ -76,6 +76,8 @@
 
   </style>
   <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/my-birds.css">
+  <script defer src="/my-birds.js"></script>
 </head>
 <body>
   <header class="site-bar">
@@ -101,6 +103,7 @@
     </section>
     <div class="content">
       <noscript><p>Interactive reports need JavaScript. Browse the <a href="/species">Michigan field guide</a> or <a href="/counties">county directory</a>.</p></noscript>
+      <section id="my-birds" class="my-birds" tabindex="-1" aria-label="My Michigan Birds"></section>
       <div class="filters" id="filters" role="group" aria-label="Filter notable sightings by region">
         <button class="filter-btn active" data-r="US-MI" aria-pressed="true">All Michigan</button>
         <button class="filter-btn" data-r="UP" aria-pressed="false">Upper Peninsula</button>
