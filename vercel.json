@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/publisher.mjs && node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public",
+  "buildCommand": "node scripts/field-build.cjs && node scripts/publisher.mjs && node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public",
   "redirects": [
     {
       "source": "/(.*)",

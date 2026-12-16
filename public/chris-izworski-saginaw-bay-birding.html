@@ -739,21 +739,5 @@ h1 {
   &nbsp;|&nbsp; <a href="https://daily.michiganbirdingreport.com">Daily Report</a>
 </footer>
 
-<script>
-(function(){
-  fetch('/api/latest-daily')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      if (!d) return;
-      var title = d.title || 'Michigan Birding Daily';
-      var url = d.url || 'https://daily.michiganbirdingreport.com';
-      var el = document.getElementById('dailySummary');
-      var link = document.getElementById('dailyLink');
-      if (el) el.textContent = title + ' is the current daily report connected to this field journal.';
-      if (link) link.href = url;
-    })
-    .catch(function(){});
-})();
-</script>
 </body>
 </html>

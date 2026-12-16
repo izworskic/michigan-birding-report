@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://michiganbirdingreport.com/predictions">
-  <meta name="description" content="Weather-driven birding predictions for Michigan. Ask about any bird species and get AI-powered intelligence on what it is doing right now.">
-  <title>Birding Predictions: Michigan Birding Report</title>
-  <meta name="description" content="Weather-driven birding predictions for Michigan. Ask about any bird species and get real-time intelligence on what they're doing right now.">
+  <title>Where to Go Birding in Michigan | Nearby Sightings &amp; Forecasts</title>
+  <meta name="description" content="Find nearby birding hotspots by species, county and distance. Compare recent eBird reports with local daylight weather forecasts for today, tomorrow or the weekend.">
+  <link rel="stylesheet" href="/field.css">
+  <script src="/mi-counties.js" defer></script>
+  <script src="/trip.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -200,15 +202,33 @@
     <div class="nav-links">
       <a href="/">Home</a>
       <a href="/saginaw-bay">Saginaw Bay</a>
-      <a href="/predictions" style="color:var(--gold)">Predictions</a>
+      <a href="/migration">Migration</a>
     </div>
   </nav>
 
-  <div class="predict-hero">
-    <h1>Birding Predictions</h1>
-    <p class="lead">Weather-driven forecasts and species intelligence. Ask about any bird.</p>
-  </div>
-
+  <main class="planner">
+    <div class="plan-wrap">
+      <div class="plan-label">Michigan Birding Report &nbsp; / &nbsp; Trip planner</div>
+      <h1>Where should I bird?</h1>
+      <p>Compare recent eBird reports near a county center or your location.</p>
+      <form id="trip-form">
+        <label>Start near<select id="origin" required><option value="">Choose a county</option></select></label>
+        <button id="locate" type="button">Use my location</button>
+        <label>Distance<select id="radius"><option value="15">15 miles</option><option value="30" selected>30 miles</option><option value="60">60 miles</option></select></label>
+        <label>When<select id="when"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="weekend">This weekend</option></select></label>
+        <label>Look for<select id="group"><option value="any">All birds</option><option value="water">Waterfowl</option><option value="raptor">Raptors</option><option value="song">Songbirds</option><option value="notable">Notable reports</option></select></label>
+        <label class="target">Bird name (optional)<input id="target" type="search" maxlength="90" placeholder="Try Golden Eagle" list="bird-names" autocomplete="off"></label>
+        <datalist id="bird-names"></datalist>
+        <button class="find-stops">Find birding spots</button>
+      </form>
+      <p class="privacy">Distances are straight-line miles. If you use location, we round it to about a mile before requesting reports.</p>
+    </div>
+  </main>
+  <section id="trip-results" tabindex="-1" aria-label="Birding trip results">
+    <p id="trip-status" role="status">Choose a starting point, or <a href="#regional">see regional forecasts ↓</a></p>
+    <div id="trip-body"></div>
+  </section>
+  <h2 class="regional-title" id="regional">Around Michigan</h2>
   <div id="predMap"></div>
   <div class="pred-map-info">Notable sightings across Michigan this week: tap any dot for details</div>
 
@@ -393,13 +413,14 @@
     const prefill = urlParams.get('name');
     if (prefill) {
       document.getElementById('birdInput').value = prefill;
+      document.querySelector('.ask-section').scrollIntoView();
       setTimeout(() => askAboutBird(), 500);
     }
 
     loadForecast(currentRegion);
 
     // Predictions page sightings map
-    if (document.getElementById('predMap')) {
+    if (window.L && document.getElementById('predMap')) {
       const pmap = L.map('predMap', {scrollWheelZoom:false}).setView([44.3,-84.7],6);
       L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_2y8f_1_1ee5e3a872c91d0ebf5d7b88',{
         attribution:'© OSM © CARTO',maxZoom:14
