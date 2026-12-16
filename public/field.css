@@ -410,8 +410,8 @@ button.find-stops {
 }
 .outing-grid {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 24px;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 16px 24px;
   align-items: start;
 }
 .trip {
@@ -422,7 +422,7 @@ button.find-stops {
   margin-bottom: 12px;
   overflow-wrap: anywhere;
 }
-.trip:first-child,
+.trip.selected,
 .trip:target {
   border-left: 5px solid var(--leaf);
 }
@@ -622,4 +622,53 @@ body:has(.field-intro) .top-nav {
 }
 #pageContent .profile-section h3 {
   color: var(--pine) !important;
+}
+
+#trip-status { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-weight:600; }
+#trip-status button, #topHotspot button { border:none; font:600 16px var(--font-body); padding:0; background:none; cursor:pointer; text-decoration:underline; text-underline-offset:4px; color:var(--leaf); min-height:44px; }
+
+#stop-map { grid-column:2; grid-row:1 / span 8; }
+.outing-grid:has(#stop-map[hidden]) { display:block; }
+.trip { grid-column:1; margin:0; }
+
+.trip .access { font-size:14px; color:#40544e; }
+.trip .route-links a, .check-weather { min-height:44px; }
+#trip-body > p { margin-top:16px; color:#42564d; }
+#stop-map .stop-pin { display:grid; place-items:center; border:0; background:none; }
+.stop-pin span { background:var(--pine); font:bold 14px/24px system-ui; border:2px solid white; width:28px; border-radius:50%; box-shadow:0 1px 3px #14322644; }
+.stop-pin.chosen span { background:#ffce65; color:var(--pine); border-color:var(--pine); }
+.trip .trip-index { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; }
+.overview,.spot-map { font:600 15px var(--font-body); color:var(--pine); background:white; border:none; min-height:44px; cursor:pointer; }
+.overview { padding:0 12px; border-radius:5px; border:1px solid #97a39e; }
+.spot-map { text-decoration:underline; text-underline-offset:3px; }
+.outing-grid:has([hidden]#stop-map) .spot-map { display:none; }
+.trip p a { display:inline; }
+.trip summary { min-height:44px; line-height:44px; }
+@media(min-width:851px) {
+  .outing-grid:has(.trip:only-of-type) #stop-map { height:100%; min-height:320px; position:relative; top:0; grid-row:1; }
+}
+.wx-bar :is(.wx-label,.wx-val,.wx-forecast), body .pred-map-info { color:var(--pine) !important; }
+body .pred-map-info { font-size:14px; }
+.predict-content .condition-badge.caution { color:#7c4402 !important; }
+.predict-content .condition-badge.info { color:#1b5563 !important; }
+.predict-content .condition-badge.positive { color:#215426 !important; }
+.pred-map-info a { text-decoration:underline; }
+#topHotspot { color:#465d52; }
+#topHotspot h2 { font:normal 29px/1.12 Georgia,serif; letter-spacing:-.025em; color:var(--pine); margin:5px 0; }
+.county-jump { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:14px; }
+.county-jump a { display:inline-flex; align-items:center; min-height:44px; }
+#countyBird { width:100%; padding:12px; min-height:46px; font:16px var(--font-body); border-radius:6px; border:1px solid #73897a; scroll-margin-top:20px; }
+#speciesCount { padding:8px 0; }
+.sp-card[hidden], #stop-map[hidden] { display:none; }
+.county-content .nearby-link { min-height:44px; }
+.county-content .bird-photo-credit { font-size:11px; display:block; }
+@media(max-width:850px) {
+  .outing-grid { gap:14px; }
+  .outing-grid .trip:nth-child(2) { order:-1; }
+  .trip h3 { font-size:25px; }
+  #trip-status { font-size:15px; }
+  .trip .trip-index { font-size:12px; }
+  #trip-status button { font-size:15px; }
+  #topHotspot h2 { font-size:25px; }
+  .county-content #topHotspot { margin-bottom:6px; font-size:16px; }
 }

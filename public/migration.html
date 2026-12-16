@@ -543,8 +543,8 @@
           <span>${esc(region.morning?.reason || '')}</span>
         </div>
         ${fieldStopHtml}
-        <div style="font-size:.72rem;color:#758078">${region.observationsAvailable === false ? 'eBird county feed unavailable' : count ? `${count} species with recent county reports · ${esc(region.observations?.freshness || 'recent')}` : 'No recent county species reports loaded'}</div>
-        <div class="recent-row">${recent || '<span style="font-size:.7rem;color:#758078">No recent species loaded.</span>'}</div>
+        <div style="font-size:.72rem;color:#4c6256">${region.observationsAvailable === false ? 'eBird county feed unavailable' : count ? `${count} species with recent county reports · ${esc(region.observations?.freshness || 'recent')}` : 'No recent county species reports loaded'}</div>
+        <div class="recent-row">${recent || '<span style="font-size:.7rem;color:#4c6256">No recent species loaded.</span>'}</div>
         <div class="region-actions">
           <a class="primary" href="${esc(region.countyPage)}">Open county birding →</a>
           <a href="${esc(region.birdcast)}" target="_blank" rel="noopener">BirdCast county radar</a>
@@ -555,7 +555,7 @@
 
     function addRegionMarker(region) {
       if (!map || mapRoot.hidden || !Number.isFinite(region.lat) || !Number.isFinite(region.lng)) return;
-      const marker = L.marker([region.lat, region.lng]).addTo(map);
+      const marker = L.marker([region.lat, region.lng], {title:region.name,alt:region.name}).addTo(map);
       marker.bindPopup(`<strong>${esc(region.name)}</strong><br>${esc(region.morning?.label || '')}<br><a href="#region-${esc(region.id)}">Compare this region</a>`);
       marker.on('click', () => {
         const el = document.getElementById(`region-${region.id}`);

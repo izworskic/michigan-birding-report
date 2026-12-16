@@ -839,3 +839,16 @@ a:hover { color: var(--gold); }
 
 /* Photos label */
 .photos-label { color: var(--text-light) !important; }
+
+/* A large keyboard and touch target with a small visual footprint. */
+.report-pin { display:grid; place-items:center; }
+.report-pin span { width:16px; height:16px; background:#113e34; border:3px solid white; border-radius:50%; box-shadow:0 1px 4px #123a3499; }
+.leaflet-container .leaflet-control-attribution a, .leaflet-popup-content a { color:#124b3f; text-decoration:underline; }
+.leaflet-container[hidden] { display:none !important; }
+.hub-wrap .hub-label { color:#40584b; }
+.hub-wrap .hub-grid a { min-height:44px; font-size:16px; }
+.hub-wrap ~ .footer .footer-brand p { color:#415249; opacity:1; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .filter-btn { transition:none; }
+}

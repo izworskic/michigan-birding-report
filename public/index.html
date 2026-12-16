@@ -6,7 +6,7 @@
   <title>Michigan Birding Report by Chris Izworski: Real-Time Bird Sightings Map and Species Guide</title>
   <meta name="description" content="Live bird sightings mapped across Michigan. Notable species alerts, Saginaw Bay hotspots, migration forecasts, and species profiles updated from eBird every 15 minutes.">
   <meta property="og:title" content="Michigan Birding Report by Chris Izworski: Real-Time Sightings Map">
-  <meta property="og:description" content="Every notable bird sighting in Michigan, mapped in real time. Tap any dot to learn about the species.">
+  <meta property="og:description" content="Recent notable Michigan bird reports and shared locations. Tap any dot to learn about the species.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://michiganbirdingreport.com">
   <meta property="og:site_name" content="Michigan Birding Report">
@@ -14,7 +14,7 @@
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Michigan Birding Report by Chris Izworski">
-  <meta name="twitter:description" content="Every notable bird sighting in Michigan, mapped in real time.">
+  <meta name="twitter:description" content="Recent notable Michigan bird reports and shared locations.">
   <meta name="twitter:image" content="https://michiganbirdingreport.com/og-card.png">
   <link rel="canonical" href="https://michiganbirdingreport.com">
   <link rel="author" href="https://chrisizworski.com/chris-izworski/">
@@ -60,50 +60,6 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/bird-photo.css">
   <style>
-    .site-bar {
-      position:fixed;top:0;left:0;right:0;z-index:100;
-      display:flex;align-items:center;gap:0.75rem;
-      padding:0.5rem 1rem;
-      background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);
-      border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);
-    }
-    .site-bar .logo { font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--forest);white-space:nowrap; }
-    .site-bar .search { flex:1;max-width:280px;padding:0.4rem 0.7rem;border:1px solid var(--border);border-radius:4px;font-size:0.8rem;outline:none;font-family:var(--font-body); }
-    .site-bar .search:focus { border-color:var(--forest); }
-    .site-bar nav { display:flex;gap:0.75rem;margin-left:auto; }
-    .site-bar nav a { font-size:0.72rem;font-weight:500;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.04em; }
-    .site-bar nav a:hover { color:var(--forest); }
-
-    .cond-strip {
-      margin-top:3rem;
-      display:flex;gap:0.75rem;padding:0.5rem 1rem;background:var(--gold-bg);
-      border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center;
-      font-size:0.78rem;color:var(--text-mid);
-    }
-    .cond-strip strong { color:var(--forest); }
-    .cpill { display:inline-flex;align-items:center;gap:0.3rem;padding:0.15rem 0.5rem;border-radius:10px;font-size:0.7rem;font-weight:500; }
-    .cpill.g { background:rgba(76,175,80,0.1);color:#2e7d32; }
-    .cpill.y { background:rgba(255,193,7,0.1);color:#f57f17; }
-    .cpill.r { background:rgba(244,67,54,0.08);color:#c62828; }
-
-    #map { width:100%;height:55vh;min-height:320px; }
-    .map-info { padding:0.4rem 1rem;font-size:0.7rem;color:var(--text-light);background:var(--bg);border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between; }
-
-    .filters { display:flex;gap:0.35rem;padding:0.6rem 1rem;background:var(--bg);border-bottom:1px solid var(--border-light);flex-wrap:wrap; }
-
-    .content { max-width:900px;margin:0 auto;padding:1rem; }
-    .feed-title { font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--forest-deep);margin:0 0 0.75rem; }
-
-    .feed { display:flex;flex-direction:column;gap:0.5rem; }
-    .f-card { display:flex;gap:0.6rem;padding:0.6rem;background:var(--bg-card);border:1px solid var(--border-light);border-radius:5px;text-decoration:none;color:inherit;align-items:center;transition:box-shadow 0.15s; }
-    .f-card{align-items:flex-start;}
-    .f-card:hover { box-shadow:var(--shadow-md); }
-    .f-img { width:56px;height:56px;border-radius:4px;object-fit:cover;flex-shrink:0;background:var(--bg-alt); }
-    .f-body { flex:1;min-width:0; }
-    .f-name { font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text); }
-    .f-loc { font-size:0.75rem;color:var(--text-mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
-    .f-when { font-size:0.68rem;color:var(--text-light); }
-
     .quick-links { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;margin:2rem 0; }
     .ql { padding:1rem;background:var(--bg-card);border:1px solid var(--border-light);border-radius:6px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:box-shadow 0.15s,transform 0.15s; }
     .ql:hover { box-shadow:var(--shadow-md);transform:translateY(-2px); }
@@ -118,49 +74,51 @@
     .county-footer { font-size:0.68rem;display:flex;flex-wrap:wrap;gap:0.2rem 0.5rem;margin-top:1rem; }
     .county-footer a { color:var(--text-mid); }
 
-    @media(max-width:600px) {
-      #map { height:45vh;min-height:260px; }
-      .site-bar { gap:0.4rem;padding:0.4rem 0.6rem; }
-      .site-bar .search { max-width:160px; }
-      .site-bar nav { gap:0.4rem; }
-      .site-bar nav a { font-size:0.65rem; }
-    }
   </style>
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
-
-  <div class="site-bar">
-    <a href="/" class="logo">MBR</a>
-    <input class="search" type="text" id="search" placeholder="Search any bird..." aria-label="Search bird">
-    <nav>
+  <header class="site-bar">
+    <a href="/" class="logo" aria-label="Michigan Birding Report">MBR</a>
+    <nav aria-label="Main">
       <a href="/counties">Counties</a>
       <a href="/species">Species</a>
       <a href="/saginaw-bay">Bay</a>
-      <a href="/predictions">Predict</a>
+      <a href="/predictions">Today</a>
       <a href="/migration">Migration</a>
     </nav>
-  </div>
-
-  <div class="cond-strip" id="cond"><span>Loading conditions...</span></div>
-
-  <div id="map"></div>
-  <div class="map-info">
-    <span id="mapCount">Loading sightings...</span>
-    <span>eBird data, 15-min cache</span>
-  </div>
-
-  <div class="filters" id="filters">
-    <button class="filter-btn active" data-r="US-MI">All Michigan</button>
-    <button class="filter-btn" data-r="UP">Upper Peninsula</button>
-    <button class="filter-btn" data-r="NLP">Northern Lower</button>
-    <button class="filter-btn" data-r="SLP">Southern Lower</button>
-  </div>
-
-  <div class="content">
-    <h1 class="feed-title" id="feedTitle">Notable Sightings This Week</h1>
-    <div class="feed" id="feed">
-      <div class="loading-state"><div class="loading-spinner"></div><p>Loading from eBird...</p></div>
-    </div>
+  </header>
+  <main>
+    <section class="front">
+      <div class="front-inner">
+        <h1>Michigan Birding Report</h1>
+        <form id="find" action="/predictions" role="search">
+          <input class="search" type="search" name="target" id="search" required maxlength="90" placeholder="Search for a bird" list="bird-names" aria-label="Search by bird name">
+          <datalist id="bird-names"></datalist>
+          <button>Find bird</button>
+        </form>
+      </div>
+    </section>
+    <div class="content">
+      <noscript><p>Interactive reports need JavaScript. Browse the <a href="/species">Michigan field guide</a> or <a href="/counties">county directory</a>.</p></noscript>
+      <div class="filters" id="filters" role="group" aria-label="Filter notable sightings by region">
+        <button class="filter-btn active" data-r="US-MI" aria-pressed="true">All Michigan</button>
+        <button class="filter-btn" data-r="UP" aria-pressed="false">Upper Peninsula</button>
+        <button class="filter-btn" data-r="NLP" aria-pressed="false">Northern Lower</button>
+        <button class="filter-btn" data-r="SLP" aria-pressed="false">Southern Lower</button>
+      </div>
+      <div class="field-spread">
+        <div id="lead" aria-live="polite"></div>
+        <div class="map-wrap">
+          <div id="map" aria-label="Notable birds at shared locations"></div>
+          <div class="map-info" id="mapCount" role="status"></div>
+        </div>
+      </div>
+      <div id="nextSteps"></div>
+      <h2 class="feed-title" id="feedTitle">This week across Michigan</h2>
+      <p class="feed-note">Latest eBird report per species in this sample. Photos illustrate the species. Check access before visiting.</p>
+      <div class="feed" id="feed"></div>
+      <div class="cond-strip" id="cond" hidden></div>
 
     <div class="quick-links">
       <a href="/saginaw-bay" class="ql">
@@ -189,9 +147,10 @@
         <h4>Vortex Diamondback Scope</h4><p>20-60x for scanning mudflats and open water.</p>
       </a>
     </div>
-    <p style="font-size:0.55rem;color:var(--text-light)">As an Amazon Associate I earn from qualifying purchases.</p>
+    <p style="font-size:0.85rem;color:var(--text-light)">As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 
+  </main>
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-brand">
@@ -223,7 +182,9 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/field-map.js"></script>
   <script src="/bird-photo.js"></script>
-  <script src="/app.js?v=20261128-notable-evidence"></script>
+  <script src="/mi-counties.js"></script>
+  <script src="/app.js?v=20261216-field"></script>
 </body>
 </html>
