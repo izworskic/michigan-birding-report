@@ -69,10 +69,17 @@
   }
   function weatherText(hours, days, group) {
     const available = hours.filter(
-      (h) => days.includes(h.time.slice(0, 10)) && Date.parse(h.end) > Date.now(),
+      (h) => days.includes(h.time.slice(0, 10)) && Date.parse(h.time) >= Date.now(),
     );
     const timed = available.filter((h) => Number.isFinite(h.rain) && /^\d+ mph$/i.test(h.wind));
-    if (!timed.length) return 'No matching NWS daylight forecast yet. Check the forecast before leaving.';
+    if (
+      !available.length &&
+      days.length === 1 &&
+      days[0] === dates(new Date(), 'today')[0] &&
+      hours.some((h) => h.time.slice(0, 10) > days[0])
+    )
+      return 'No full daylight hour left in today’s forecast. Choose Tomorrow to compare viewing hours.';
+    if (!timed.length) return 'No matching daylight forecast. Check the NWS link before leaving.';
     const wind = (h) => parseInt(h.wind, 10);
     const late = (h) => Number(h.time.slice(11, 13)) >= 11;
     // Prefer a drier hour, then the target's usual viewing period and lighter wind.

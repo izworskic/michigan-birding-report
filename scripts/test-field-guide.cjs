@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
-const { rank, km, circles } = require('../lib/outing');
+const { rank, km, circles, aboveHorizon } = require('../lib/outing');
 const { history } = require('../lib/season');
 const { notes } = require('../lib/guide');
 const { resolveSpeciesIdentity } = require('../lib/species-identity');
@@ -144,3 +144,11 @@ try {
   console.error(e);
   process.exitCode = 1;
 });
+
+// Saginaw Bay on winter and summer dates, plus a western UP time zone.
+assert.equal(aboveHorizon('2026-12-16T06:00:00-05:00', 43.624, -83.904), false);
+assert.equal(aboveHorizon('2026-12-16T09:00:00-05:00', 43.624, -83.904), true);
+assert.equal(aboveHorizon('2026-12-16T18:00:00-05:00', 43.624, -83.904), false);
+assert.equal(aboveHorizon('2026-06-16T19:00:00-04:00', 43.624, -83.904), true);
+assert.equal(aboveHorizon('2026-12-16T12:00:00-06:00', 45.58, -87.55), true);
+assert.equal(aboveHorizon('bad', 45.58, -87.55), false);
