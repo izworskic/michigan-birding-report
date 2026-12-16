@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public",
+  "buildCommand": "node scripts/publisher.mjs && node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public",
   "redirects": [
     {
       "source": "/(.*)",
@@ -46,6 +46,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/terms", "destination": "/terms.html" },
     {
       "source": "/robots.txt",
       "destination": "/robots.txt"
