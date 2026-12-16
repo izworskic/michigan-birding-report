@@ -483,7 +483,7 @@
             <div class="map-section">
               <h2>Recent Photos from Michigan</h2>
               <div class="photos-row">
-                ${photos.map(p => `<a href="${web(p.inatUrl)}" target="_blank" rel="noopener"><img src="${web(p.photoUrl)}" alt="${esc(d.comName)}" loading="lazy" onerror="this.style.display='none'"></a>`).join('')}
+                ${photos.map(p => `<a href="${web(p.inatUrl)}" aria-label="${esc(d.comName)} photo by ${esc(p.observer)} on iNaturalist" target="_blank" rel="noopener"><img src="${web(p.photoUrl)}" alt="${esc(d.comName)}" loading="lazy" onerror="this.style.display='none'"></a>`).join('')}
               </div>
               <div class="photos-label">Photos from iNaturalist (CC licensed). Observers: ${photos.map(p => esc(p.observer)+" ("+esc(p.license)+")").join(', ')}</div>
             </div>

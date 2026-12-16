@@ -1,0 +1,493 @@
+/* Loaded only by the Baltimore Oriole guide. */
+#oriole-guide {
+  --ink: #123b31;
+  --line: #c9cbbb;
+  --rust: #973611;
+  --soft: #e7e9dd;
+  margin: 65px auto 0;
+  max-width: 1190px;
+  padding: 0 32px;
+  color: var(--ink);
+  font: 18px/1.4 var(--font-body);
+}
+#oriole-guide [hidden] {
+  display: none !important;
+}
+#oriole-guide a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#oriole-guide button,
+#oriole-guide select {
+  font: 600 17px/1.24 var(--font-body);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-height: 46px;
+  border: 0;
+  padding: 0 10px;
+  border-radius: 2px;
+}
+#oriole-guide button:hover,
+#oriole-guide summary:hover {
+  background: var(--soft);
+  color: var(--rust);
+}
+#oriole-guide :focus-visible {
+  outline: 3px solid #1182b4;
+  outline-offset: 2px;
+}
+#oriole-guide h1,
+#oriole-guide h2,
+#oriole-guide h3 {
+  font: 700 36px/1 var(--font-display);
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: var(--ink);
+}
+#oriole-guide .field-intro {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  align-items: start;
+  gap: 0 5%;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.ori-index,
+.ori-caption,
+.ori-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ori-index {
+  grid-column: 1/-1;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+.ori-index a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ori-title span,
+.ori-index a:first-child {
+  color: var(--rust);
+  font: 600 13px/1.3 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ori-title,
+.ori-switch,
+.ori-content {
+  grid-column: 2;
+}
+#oriole-guide h1 {
+  font-size: clamp(50px, 5vw, 74px);
+  margin: 6px 0;
+}
+#oriole-guide .species-sci {
+  color: #527165;
+  margin: 0;
+}
+#oriole-guide #portrait {
+  grid-column: 1;
+  grid-row: 2/6;
+  position: relative;
+}
+#oriole-guide [data-zoom] {
+  display: block;
+  position: relative;
+  width: 100%;
+  background: #dce4d5;
+  overflow: hidden;
+  padding: 0;
+}
+#oriole-guide #portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.ori-missing {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  color: var(--ink);
+  padding: 14px;
+}
+#oriole-guide .zoom {
+  display: none;
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 10px 14px;
+  color: white;
+  background: #123b31ed;
+  font-size: 15px;
+}
+#oriole-guide.interactive .zoom {
+  display: block;
+}
+#oriole-guide figcaption,
+#ori-sources {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #405f55;
+  margin-top: 10px;
+}
+.ori-switch {
+  display: flex;
+  margin: 20px 0 18px;
+  border-block: 1px solid var(--line);
+  gap: 10px;
+}
+#oriole-guide .ori-switch button {
+  flex: auto;
+  border-block: 3px solid transparent;
+  min-height: 50px;
+  padding: 0 3px;
+  border-radius: 0;
+}
+#oriole-guide .ori-switch [aria-pressed='true'] {
+  color: var(--rust);
+  border-bottom-color: #b24a1a;
+}
+#ori-timing section:not(#ori-book) {
+  padding-bottom: 19px;
+}
+#ori-timing section:not(#ori-book) h2 {
+  font-size: clamp(36px, 3.5vw, 52px);
+  margin-bottom: 9px;
+}
+#ori-timing p {
+  max-width: 54ch;
+}
+#ori-book {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+.ori-caption {
+  margin-bottom: 10px;
+}
+#oriole-guide .ori-caption h2 {
+  font-size: 30px;
+}
+#oriole-guide select {
+  border: 1px solid #879986;
+  max-width: 58%;
+  min-width: 0;
+}
+.ori-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--soft);
+  padding: 4px;
+}
+#oriole-guide .ori-dates [aria-pressed='true'],
+#oriole-guide .quizbtn [aria-pressed='true'],
+#oriole-guide #again,
+#oriole-guide .field-primary {
+  background: var(--ink);
+  color: white;
+}
+#ori-history {
+  min-height: 100px;
+}
+#ori-history p {
+  font-size: 16px;
+  padding: 10px 0;
+  color: #3c5548;
+  max-width: none;
+}
+.ori-years {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding-block: 11px;
+  text-align: center;
+  font-size: 16px;
+}
+.ori-years b {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ori-years div + div {
+  border-left: 1px solid var(--line);
+}
+.ori-years .matched {
+  font-weight: 600;
+}
+.ori-years .matched:before {
+  content: '✓';
+  margin-right: 4px;
+  display: inline-block;
+  background: #1e6146;
+  color: white;
+  border-radius: 50%;
+  width: 17px;
+  font: 700 13px/17px Arial;
+}
+.ori-go {
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+#oriole-guide .ori-go a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 17px;
+  font-weight: 600;
+}
+#oriole-guide .ori-go .field-primary {
+  border-radius: 2px;
+  text-decoration: none;
+  padding: 10px 16px;
+}
+#ori-sources {
+  border-block: 1px solid var(--line);
+  font-size: 16px;
+}
+#ori-sources summary {
+  padding: 13px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+#ori-sources p {
+  padding-bottom: 14px;
+  max-width: 85ch;
+}
+#oriole-guide.comparing .field-intro {
+  max-width: 900px;
+  margin: auto;
+  display: block;
+}
+#oriole-guide.comparing #portrait,
+#oriole-guide.comparing .ori-title span,
+#oriole-guide.comparing .species-sci {
+  display: none;
+}
+#oriole-guide.comparing h1 {
+  font-size: clamp(34px, 4vw, 55px);
+}
+#matchbox .lead {
+  margin: 5px 0 12px;
+}
+#matchbox .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+#matchbox .pair img {
+  width: 100%;
+  aspect-ratio: 1.18;
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+}
+#matchbox .pair h3 {
+  font-size: clamp(22px, 2.1vw, 33px);
+  margin: 10px 0 6px;
+}
+#matchbox p {
+  font-size: 17px;
+  line-height: 1.32;
+}
+#matchbox .quiz {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#matchbox .quizbtn {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+#matchbox .quizbtn button,
+#ori-photo button,
+#oriole-guide #ori-retry {
+  background: var(--soft);
+}
+#matchbox #feedback {
+  padding: 5px 0 14px;
+  scroll-margin-bottom: 14px;
+}
+#ori-photo {
+  position: fixed;
+  margin: auto;
+  width: min(600px, 93vw);
+  max-height: 94dvh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 14px;
+  border: 0;
+}
+#ori-photo::backdrop {
+  background: #102620e6;
+}
+#ori-photo img {
+  width: 100%;
+  display: block;
+  max-height: 67dvh;
+  object-fit: contain;
+  background: var(--soft);
+}
+#ori-photo p {
+  margin-top: 10px;
+}
+@media (max-width: 850px) {
+  #oriole-guide {
+    padding-inline: 22px;
+  }
+  #oriole-guide .field-intro {
+    grid-template-columns: 34% minmax(0, 1fr);
+    column-gap: 4%;
+  }
+  #oriole-guide button,
+  #oriole-guide select {
+    font-size: 16px;
+  }
+  .ori-switch {
+    gap: 4px;
+  }
+}
+@media (max-width: 720px) {
+  #oriole-guide {
+    padding-inline: 17px;
+    margin-top: 56px;
+  }
+  #oriole-guide .field-intro {
+    grid-template-columns: 36% minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+  .ori-index {
+    font-size: 15px;
+    margin-bottom: 5px;
+    border: 0;
+    padding: 2px 0;
+  }
+  .ori-index a:first-child {
+    font-size: 11px;
+    letter-spacing: 0.055em;
+  }
+  #oriole-guide #portrait {
+    grid-row: 2;
+  }
+  #oriole-guide #portrait img {
+    aspect-ratio: 0.87;
+  }
+  #oriole-guide .zoom {
+    font-size: 20px;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 6px;
+  }
+  #oriole-guide figcaption,
+  .zoom .enlarge {
+    display: none;
+  }
+  .ori-title span {
+    font-size: 11px;
+  }
+  #oriole-guide h1 {
+    font-size: clamp(36px, 10.6vw, 55px);
+    line-height: 0.95;
+  }
+  #oriole-guide .species-sci {
+    font-size: 16px;
+  }
+  .ori-switch,
+  .ori-content {
+    grid-column: 1/-1;
+  }
+  .ori-switch {
+    margin: 17px 0 15px;
+  }
+  #oriole-guide .ori-switch button {
+    font-size: clamp(15px, 4.1vw, 17px);
+    padding-inline: 1px;
+  }
+  #ori-timing section:not(#ori-book) h2 {
+    font-size: clamp(30px, 8.9vw, 43px);
+    margin-bottom: 7px;
+  }
+  #ori-timing p {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  #ori-timing section:not(#ori-book) {
+    padding-bottom: 16px;
+  }
+  #oriole-guide .ori-caption h2 {
+    font-size: 25px;
+  }
+  .ori-caption {
+    gap: 4px;
+  }
+  #oriole-guide select {
+    padding-inline: 4px;
+  }
+  #ori-timing #ori-history p {
+    font-size: 15px;
+  }
+  .ori-years {
+    font-size: 14px;
+  }
+  .ori-years b {
+    font-size: 18px;
+  }
+  #oriole-guide .ori-go a {
+    font-size: 16px;
+  }
+  #oriole-guide .ori-go .field-primary {
+    padding-inline: 11px;
+  }
+  .ori-go {
+    gap: 5px;
+    margin-block: 8px;
+  }
+  #matchbox .pair {
+    gap: 10px;
+  }
+  #matchbox .pair img {
+    aspect-ratio: 0.89;
+  }
+  #matchbox h2 {
+    font-size: 31px;
+  }
+  #matchbox p {
+    font-size: 16px;
+  }
+  #matchbox .quizbtn {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 380px) {
+  #oriole-guide {
+    padding-inline: 14px;
+  }
+  .ori-index {
+    gap: 6px;
+  }
+  #oriole-guide .ori-caption h2 {
+    font-size: 23px;
+  }
+  #oriole-guide select {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
