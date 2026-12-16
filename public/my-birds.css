@@ -1,0 +1,205 @@
+.my-birds {
+  color: var(--pine, #113e34);
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  scroll-margin-top: 5rem;
+}
+.my-birds:empty {
+  display: none;
+}
+#my-birds {
+  padding: 0.8rem 0;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid #b2c3b6;
+}
+#my-bird-follow {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem auto 0;
+  max-width: 1184px;
+  padding: 0 min(5vw, 32px);
+}
+#my-county {
+  margin: 0.8rem auto 0;
+  color: white;
+}
+.my-birds h2,
+.my-birds h3 {
+  font: 700 1.65rem/1.18 var(--font-display);
+  letter-spacing: 0;
+  color: var(--pine, #113e34);
+}
+.my-birds h3 small {
+  font: 600 0.85rem var(--font-body);
+  color: #70500c;
+  display: inline-block;
+}
+.my-birds button,
+.my-birds select,
+.my-birds summary {
+  min-height: 44px;
+  max-width: 100%;
+  font: 600 1rem var(--font-body);
+  cursor: pointer;
+}
+.my-birds select,
+.my-birds .mb-primary {
+  border: 1px solid var(--forest);
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.3rem;
+  background: white;
+  color: var(--pine, #113e34);
+}
+.my-birds .mb-primary {
+  background: var(--pine, #113e34);
+  color: white;
+}
+#my-county .mb-primary {
+  background: var(--bg);
+  color: var(--pine, #113e34);
+}
+.my-birds .mb-link {
+  background: transparent;
+  border: none;
+}
+.my-birds a,
+.my-birds .mb-link,
+.my-birds summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #12594a;
+  font-weight: 600;
+}
+#my-county a {
+  color: white;
+}
+.my-birds h3 a {
+  text-decoration: none;
+  font-weight: 700;
+}
+.my-birds a:hover,
+.my-birds button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.my-birds :focus-visible {
+  outline: 3px solid #b8860b;
+  outline-offset: 3px;
+}
+.my-birds summary {
+  padding: 0.6rem 0;
+}
+.my-birds ul {
+  list-style: none;
+}
+.my-birds li button {
+  margin-left: 0.75rem;
+}
+.my-birds details {
+  border-top: 1px solid var(--border);
+  margin-top: 0.35rem;
+}
+.mb-line,
+.my-birds form,
+.mb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+}
+.mb-line > :first-child {
+  margin-right: auto;
+}
+.my-birds form {
+  gap: 0.45rem;
+}
+.mb-summary {
+  font-size: 1.07rem;
+  font-weight: 600;
+}
+.mb-note {
+  font-size: 0.9rem;
+  color: #495d50;
+}
+.mb-row {
+  margin: 0.6rem 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.mb-row > div {
+  min-width: 0;
+}
+.mb-row p {
+  margin: 0.15rem 0;
+}
+.mb-row time {
+  font: 700 0.96rem var(--font-body);
+  color: #81430b;
+}
+.mb-row .bird-photo-slot {
+  max-width: 32%;
+}
+.mb-row .bird-photo-credit {
+  font-size: 0.77rem;
+  color: #47564b;
+  display: block;
+  overflow: visible;
+}
+.mb-row .bird-photo-img,
+.mb-row .bird-photo-empty {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.mb-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.4rem 1.25rem;
+}
+.mb-more .mb-row {
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+.mb-actions {
+  margin: 0.45rem 0;
+}
+.mb-missing {
+  margin: 0.5rem 0;
+}
+@media (min-width: 700px) {
+  .mb-lead {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    gap: 1.2rem;
+  }
+  .mb-lead .bird-photo-slot {
+    flex-basis: 116px;
+  }
+}
+@media (max-width: 480px) {
+  .my-birds form {
+    width: 100%;
+  }
+  .my-birds select {
+    flex: 1;
+    min-width: 10.3rem;
+    padding: 0.35rem;
+  }
+  .my-birds .mb-primary {
+    padding: 0.45rem 0.6rem;
+  }
+  .mb-line {
+    gap: 0.25rem 0.6rem;
+  }
+  .mb-line > div p {
+    font-size: 0.95rem;
+  }
+  .mb-line > a {
+    margin-bottom: 0.35rem;
+  }
+}
