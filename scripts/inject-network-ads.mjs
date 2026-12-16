@@ -17,7 +17,7 @@ async function walk(dir) {
     if (metas.some(m => /\bhttp-equiv\s*=\s*["']refresh["']/i.test(m) ||
         (/\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(m) && /\b(?:noindex|none)\b/i.test(m)))) continue;
     const relative = path.relative(root, file).replaceAll(path.sep, '/');
-    if (/^(privacy|terms|connect|for-publishers|404|500)(?:\/|\.|$)/.test(relative)) continue;
+    if (/^(privacy|terms|contact|connect|for-publishers|404|500)(?:\/|\.|$)/.test(relative)) continue;
     if (!/<\/head>/i.test(original)) throw new Error(`Missing head: ${relative}`);
     eligible++;
     const html = original.replace(/<script\b[^>]*\bsrc=["']https:\/\/chrisizworski\.com\/assets\/network-ads-v1\.js["'][^>]*>\s*<\/script>\s*/gi, '');
