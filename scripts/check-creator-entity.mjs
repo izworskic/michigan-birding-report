@@ -49,3 +49,16 @@ for (const [path, expectedCanonical] of expectedCanonicals) {
 }
 
 console.log('Creator entity checks passed for homepage and all author pages.');
+
+// A profile photo must be visible, attributed to the right person and discoverable.
+{
+  const page = readFileSync('public/chris-izworski.html', 'utf8');
+  const photo = 'https://chrisizworski.com/assets/portraits/chris-izworski.webp';
+  const nodes = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(match => JSON.parse(match[1])['@graph'] ?? []);
+  assert.equal(nodes.find(n => n['@type'] === 'Person' && n['@id'] === 'https://chrisizworski.com/#person')?.image, photo);
+  assert.ok(page.split('<body').at(-1).includes('<img src="' + photo + '" alt="Chris Izworski'));
+  const map = readFileSync('public/sitemap.xml', 'utf8');
+  const entry = map.split('<url>').find(s => s.includes('<loc>https://michiganbirdingreport.com/chris-izworski</loc>'));
+  assert.ok(entry?.split('</url>')[0].includes('<image:loc>' + photo + '</image:loc>'));
+}

@@ -11,11 +11,15 @@
 <meta property="og:title" content="Chris Izworski, Founder of Michigan Birding Report">
 <meta property="og:description" content="The creator of Michigan Birding Report: sightings maps, migration decision tools, a birding guide and published source code.">
 <meta property="og:url" content="https://michiganbirdingreport.com/chris-izworski">
-<meta property="og:image" content="https://michiganbirdingreport.com/og-card.png">
+<meta property="og:image" content="https://chrisizworski.com/assets/portraits/chris-izworski.webp">
+<meta property="og:image:alt" content="Chris Izworski in a gray suit on a tree-lined sidewalk">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:image:alt" content="Chris Izworski in a gray suit on a tree-lined sidewalk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chris Izworski, Founder of Michigan Birding Report">
 <meta name="twitter:description" content="The creator of Michigan Birding Report: sightings maps, migration decision tools and a birding guide.">
-<meta name="twitter:image" content="https://michiganbirdingreport.com/og-card.png">
+<meta name="twitter:image" content="https://chrisizworski.com/assets/portraits/chris-izworski.webp">
 <link rel="me" href="https://www.linkedin.com/in/chris-izworski-15294510">
 <link rel="me" href="https://github.com/izworskic">
 <link rel="me" href="https://about.me/chrisizworski">
@@ -33,6 +37,7 @@
   "@graph": [
     {
       "@type": "ProfilePage",
+      "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://chrisizworski.com/assets/portraits/chris-izworski.webp", "width": 1024, "height": 1024},
       "@id": "https://michiganbirdingreport.com/chris-izworski#webpage",
       "url": "https://michiganbirdingreport.com/chris-izworski",
       "name": "Chris Izworski, Founder of Michigan Birding Report",
@@ -66,7 +71,7 @@
       "publisher": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-22",
       "hasPart": [
         {
           "@id": "https://michiganbirdingreport.com/how-to-read-michigan-bird-migration#article"
@@ -75,6 +80,7 @@
     },
     {
       "@type": "Person",
+      "image": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
       "@id": "https://chrisizworski.com/#person",
       "name": "Chris Izworski",
       "url": "https://chrisizworski.com/",
@@ -156,6 +162,14 @@ body { padding-top: 0; }
 .field-footer { background:var(--bg-alt); border-top:1px solid var(--border); padding:18px 20px; text-align:center; font-size:12px; color:var(--text-light); }
 @media (max-width:760px) { .field-nav { align-items:flex-start; flex-direction:column; } .grid { grid-template-columns:1fr; } }
 </style>
+<style>
+.field-hero .wrap{display:flex;gap:clamp(16px,4vw,36px);align-items:center}
+.field-hero img{width:clamp(80px,22vw,158px);flex:none;height:auto;border:3px solid #f2edd5;border-radius:50%}
+.bay-flight{margin:18px 0 22px}
+.bay-flight img{display:block;width:100%;height:auto;border-radius:6px}
+.bay-flight figcaption{font-size:.91rem;line-height:1.5;margin-top:9px}
+@media(max-width:560px){.field-hero .wrap{align-items:flex-start;flex-direction:column}.field-hero{padding-top:1.4rem}.field-hero h1{font-size:34px}}
+</style>
 </head>
 <body>
 <header class="field-nav">
@@ -171,18 +185,23 @@ body { padding-top: 0; }
 
 <section class="field-hero">
   <div class="wrap">
-    <div class="eyebrow">Founder Profile</div>
+    <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" decoding="async" fetchpriority="high">
+    <div><div class="eyebrow">Michigan Birding Report</div>
     <h1>Chris Izworski</h1>
-    <p class="dek">Founder of Michigan Birding Report, birder, and builder of Great Lakes data tools, based in Bay City, Michigan on Saginaw Bay.</p>
+    <p class="dek">Birder, photographer and founder of Michigan Birding Report on Saginaw Bay.</p></div>
   </div>
 </section>
 
 <main class="field-main">
   <div class="wrap grid">
     <article class="main">
-      <h2>About Chris Izworski</h2>
-      <p>Chris Izworski is the founder of Michigan Birding Report, the live Michigan bird sightings map and species guide. He lives in Bay City, Michigan, on the edge of Saginaw Bay, where the marshes, mudflats, and shoreline make one of the most productive migration corridors in the Great Lakes region. He built Michigan Birding Report for the same reason he builds his other tools: the information a person actually needs was scattered across feeds and databases, and nobody had assembled it into one readable place.</p>
-      <p>Michigan Birding Report pulls recent observations, maps them across the state, flags notable species, and adds migration context so a birder can decide where to go before heading outside. The Saginaw Bay hub, county pages, and species profiles all feed the same goal: turn raw sighting data into a clear read on what the birds are doing in Michigan right now.</p>
+      <h2>Where the water meets the flats</h2>
+      <p>From the Bay City shore, Chris watches the feeding edge move with the water. Mud that was bare yesterday can be under a few inches of water today. A pin on a sightings map stays put.</p>
+      <figure class="bay-flight">
+        <a href="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg"><img src="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg" width="1280" height="853" alt="A flock rises over Saginaw Bay while a lone bird wades in the shallows"></a>
+        <figcaption>Look below the flock for the wader. It gives you a second clue about the depth of the water. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-127">Photograph by Chris Izworski</a>.</figcaption>
+      </figure>
+      <p>That changing edge is one reason Chris built the report. Start with <a href="/saginaw-bay">what birders have seen around the bay</a>, check when the birds were reported, then look for the habitat they were using. The <a href="/chris-izworski-saginaw-bay-birding">Saginaw Bay journal</a> records his observations along this shore.</p>
 
       <h2>What Chris builds and writes here</h2>
       <p>The <a href="/">sightings map</a> brings recent eBird reports into a statewide view. The <a href="/migration">migration dashboard</a> combines regional weather and recent observations to help choose where to look tonight and tomorrow morning. The <a href="/saginaw-bay">Saginaw Bay hub</a> gives the shoreline its own starting point.</p>
