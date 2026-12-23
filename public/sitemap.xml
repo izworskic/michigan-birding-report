@@ -107,11 +107,11 @@
   <url><loc>https://michiganbirdingreport.com/species/rethaw</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url>
     <loc>https://michiganbirdingreport.com/chris-izworski</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://chrisizworski.com/assets/portraits/chris-izworski.webp</image:loc></image:image>
-    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michiganbirdingreport.com/chris-izworski-saginaw-bay-birding</loc>
