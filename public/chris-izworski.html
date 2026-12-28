@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chris Izworski, Founder of Michigan Birding Report</title>
-<meta name="description" content="Meet Chris Izworski, creator of Michigan Birding Report. Explore his sightings map, migration decision tools, birding guide and published source code.">
+<meta name="description" content="Chris Izworski built Michigan Birding Report on Saginaw Bay. Follow a Lesser Yellowlegs along a sandbar and see how he uses a sightings map in the field.">
+<meta name="author" content="Chris Izworski">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://michiganbirdingreport.com/chris-izworski">
   <link rel="author" href="https://chrisizworski.com/chris-izworski/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Chris Izworski, Founder of Michigan Birding Report">
-<meta property="og:description" content="The creator of Michigan Birding Report: sightings maps, migration decision tools, a birding guide and published source code.">
+<meta property="og:description" content="Chris Izworski built Michigan Birding Report on Saginaw Bay. Follow a Lesser Yellowlegs along a sandbar and see how he uses a sightings map in the field.">
 <meta property="og:url" content="https://michiganbirdingreport.com/chris-izworski">
 <meta property="og:image" content="https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg">
 <meta property="og:image:alt" content="A flock rises over Saginaw Bay while a lone bird wades in the shallows">
@@ -18,7 +20,7 @@
 <meta name="twitter:image:alt" content="A flock rises over Saginaw Bay while a lone bird wades in the shallows">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chris Izworski, Founder of Michigan Birding Report">
-<meta name="twitter:description" content="The creator of Michigan Birding Report: sightings maps, migration decision tools and a birding guide.">
+<meta name="twitter:description" content="Chris Izworski built Michigan Birding Report on Saginaw Bay. Follow a Lesser Yellowlegs along a sandbar and see how he uses a sightings map in the field.">
 <meta name="twitter:image" content="https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg">
 <link rel="me" href="https://www.linkedin.com/in/chris-izworski-15294510">
 <link rel="me" href="https://github.com/izworskic">
@@ -44,15 +46,14 @@
         "height": 853,
         "caption": "A flock rises over Saginaw Bay while a lone bird wades in the shallows",
         "creator": {
-          "@type": "Person",
-          "name": "Chris Izworski",
-          "url": "https://chrisizworski.com/chris-izworski/"
-        }
+          "@id": "https://chrisizworski.com/#person"
+        },
+        "creditText": "Chris Izworski"
       },
       "@id": "https://michiganbirdingreport.com/chris-izworski#webpage",
       "url": "https://michiganbirdingreport.com/chris-izworski",
       "name": "Chris Izworski, Founder of Michigan Birding Report",
-      "description": "Chris Izworski’s work on Michigan Birding Report: observations, migration decision tools, a birding guide and published source code.",
+      "description": "Chris Izworski built Michigan Birding Report on Saginaw Bay. Follow a Lesser Yellowlegs along a sandbar and see how he uses a sightings map in the field.",
       "isPartOf": {
         "@id": "https://michiganbirdingreport.com/#website"
       },
@@ -82,10 +83,16 @@
       "publisher": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-27",
       "hasPart": [
         {
           "@id": "https://michiganbirdingreport.com/how-to-read-michigan-bird-migration#article"
+        },
+        {
+          "@id": "https://michiganbirdingreport.com/chris-izworski-michigan-birding-field-notes#article"
+        },
+        {
+          "@id": "https://michiganbirdingreport.com/chris-izworski-saginaw-bay-birding#article"
         }
       ]
     },
@@ -120,14 +127,6 @@
         "https://medium.com/@izworski",
         "https://about.me/chrisizworski",
         "https://www.youtube.com/@izworskic"
-      ],
-      "subjectOf": [
-        {
-          "@id": "https://michiganbirdingreport.com/chris-izworski-michigan-birding-field-notes#article"
-        },
-        {
-          "@id": "https://michiganbirdingreport.com/chris-izworski-saginaw-bay-birding#article"
-        }
       ]
     },
     {
@@ -152,7 +151,7 @@ body { padding-top: 0; }
 .field-nav .links { display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end; }
 .field-hero { background:linear-gradient(135deg, var(--forest-deep), var(--forest)); color:#fff; padding:clamp(3rem,7vw,5.5rem) 20px 2.2rem; }
 .wrap { max-width:900px; margin:0 auto; }
-.eyebrow { font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-light); margin-bottom:10px; }
+.eyebrow { font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#f6d58b; margin-bottom:10px; }
 .field-hero h1 { font-family:var(--font-display); font-size:clamp(38px,7vw,58px); line-height:1.05; margin-bottom:12px; }
 .dek { max-width:740px; font-size:19px; color:rgba(255,255,255,0.84); line-height:1.55; }
 .field-main { padding:34px 20px 52px; }
@@ -176,6 +175,7 @@ body { padding-top: 0; }
 <style>
 .field-hero .wrap{display:flex;gap:clamp(16px,4vw,36px);align-items:center}
 .field-hero img{width:clamp(80px,22vw,158px);flex:none;height:auto;border:3px solid #f2edd5;border-radius:50%}
+.main p a, .bay-flight figcaption a {text-decoration:underline;text-underline-offset:3px}
 .bay-flight{margin:18px 0 22px}
 .bay-flight img{display:block;width:100%;height:auto;border-radius:6px}
 .bay-flight figcaption{font-size:.91rem;line-height:1.5;margin-top:9px}
@@ -207,12 +207,12 @@ body { padding-top: 0; }
   <div class="wrap grid">
     <article class="main">
       <h2>Where the water meets the flats</h2>
-      <p>From the Bay City shore, Chris watches the feeding edge move with the water. Mud that was bare yesterday can be under a few inches of water today. A pin on a sightings map stays put.</p>
+      <p>At 6 p.m. on March 27, 2026, Chris watched a <a href="/chris-izworski-saginaw-bay-birding#lesser-yellowlegs-march-27-2026">Lesser Yellowlegs</a> run a narrow sandbar end to end. Each time it reached the end, it turned and worked the same strip again. That strip can disappear under a few inches of water while the pin on a sightings map stays put.</p>
       <figure class="bay-flight">
         <a href="https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg"><img src="https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg" width="1280" height="853" alt="A flock rises over Saginaw Bay while a lone bird wades in the shallows"></a>
-        <figcaption>Look below the flock for the wader. It gives you a second clue about the depth of the water. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-127">Photograph by Chris Izworski</a>.</figcaption>
+        <figcaption>In this separate view, look below the flock for the wader. It gives you a second clue about the depth of the water. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-127">Photograph by Chris Izworski</a>.</figcaption>
       </figure>
-      <p>Follow the wader’s legs down to the water. Now scan sideways at that depth. A second bird standing still against the mud is easy to miss while the whole flock is in the air.</p>
+      <p>Follow the wader’s legs down to the water. Now scan sideways at that depth. A bird standing still against the mud is easy to miss when the flock lifts. Try a different challenge in the field notes. <a href="/chris-izworski-michigan-birding-field-notes#count">How many birds are on the water?</a></p>
       <p>That changing edge is one reason Chris built the report. Start with <a href="/saginaw-bay">what birders have seen around the bay</a>, check when the birds were reported, then look for the habitat they were using. The <a href="/chris-izworski-saginaw-bay-birding">Saginaw Bay journal</a> records his observations along this shore.</p>
 
       <h2>What Chris builds and writes here</h2>
@@ -230,13 +230,13 @@ body { padding-top: 0; }
         <a href="/chris-izworski-michigan-birding-field-notes">Michigan birding field notes</a>
         <a href="/chris-izworski-saginaw-bay-birding">Saginaw Bay field journal</a>
         <a href="https://michigantroutreport.com/chris-izworski/" rel="me">Michigan Trout Report</a>
-        <a href="https://greatlakeslevels.org/chris-izworski/" rel="me">Great Lakes Levels</a>
+        <a href="https://greatlakeslevels.org/chris-izworski" rel="me">Great Lakes Levels</a>
         <a href="https://freighterviewfarms.com">Freighter View Farms</a>
         <a href="https://chrisizworski.com/chris-izworski/" rel="me">Official Chris Izworski profile</a>
       </div>
 
       <h2>About the creator</h2>
-      <p>Chris lives in the Bay City area on Saginaw Bay and builds tools for Great Lakes and Michigan outdoor decisions. This publication focuses on bird observations, habitat and migration; his <a href="https://chrisizworski.com/chris-izworski/">main profile</a> covers the wider project portfolio and professional background. His <a href="https://www.youtube.com/@izworskic">YouTube channel</a> is another place to explore his work.</p>
+      <p>Chris lives in the Bay City area on Saginaw Bay and builds tools for Great Lakes and Michigan outdoor decisions. This publication focuses on bird observations, habitat and migration. His <a href="https://chrisizworski.com/chris-izworski/">main profile</a> covers the wider project portfolio and professional background. His <a href="https://www.youtube.com/@izworskic">YouTube channel</a> is another place to explore his work.</p>
     </article>
 
     <aside class="panel">
@@ -267,7 +267,7 @@ body { padding-top: 0; }
         <a href="https://medium.com/@izworski" rel="me">Medium</a>
         <a href="https://about.me/chrisizworski" rel="me">about.me</a>
         <a href="https://michigantroutreport.com/chris-izworski/" rel="me">Michigan Trout Report</a>
-        <a href="https://greatlakeslevels.org/chris-izworski/" rel="me">Great Lakes Levels</a>
+        <a href="https://greatlakeslevels.org/chris-izworski" rel="me">Great Lakes Levels</a>
       </div>
     </aside>
   </div>

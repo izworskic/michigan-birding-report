@@ -62,3 +62,47 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   const entry = map.split('<url>').find(s => s.includes('<loc>https://michiganbirdingreport.com/chris-izworski</loc>'));
   assert.ok(entry?.split('</url>')[0].includes('<image:loc>' + photo + '</image:loc>'));
 }
+
+// Check the three published birding views against their actual photos and links.
+{
+  const map = readFileSync('public/sitemap.xml', 'utf8');
+  const leads = new Set();
+  const pages = new Map();
+  for (const [path, url] of expectedCanonicals) {
+    if (!url.includes('/chris-izworski')) continue;
+    const html = readFileSync(path, 'utf8');
+    pages.set(new URL(url).pathname, html);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const page = graph.find(n => n.url === url);
+    const image = page.primaryImageOfPage;
+    const lead = image.contentUrl;
+    assert.equal(image.creator['@id'], personId, path);
+    assert.match(lead, /^https:\/\/.+\.jpg$/, path);
+    assert.ok(html.includes('property="og:image" content="' + lead + '"'), path);
+    assert.ok(html.includes('name="twitter:image" content="' + lead + '"'), path);
+    assert.ok(html.includes('<img src="' + lead + '" width="' + image.width + '" height="' + image.height + '"'), path);
+    const entry = map.split('<url>').find(s => s.includes('<loc>' + url + '</loc>'))?.split('</url>')[0];
+    assert.ok(entry?.includes('<image:loc>' + lead + '</image:loc>'), path);
+    const article = graph.find(n => n['@type'] === 'Article');
+    if (article) {
+      assert.equal(article.image['@id'], image['@id'], path);
+      assert.equal(article.mainEntityOfPage['@id'], page['@id'], path);
+      assert.ok(html.includes('href="' + image.url + '"'), path);
+    }
+    leads.add(lead);
+  }
+  assert.equal(leads.size, 3, 'Use a different field photograph for each page');
+  pages.set('/saginaw-bay', readFileSync('public/saginaw-bay.html', 'utf8'));
+  for (const [path, html] of pages) {
+    for (const [, target, id] of html.matchAll(/href="(\/chris-izworski[^"#]*)?#([^"]+)"/g)) {
+      assert.ok(pages.get(target || path)?.includes('id="' + id + '"'), path + ' links to missing ' + id);
+    }
+  }
+  const journal = pages.get('/chris-izworski-saginaw-bay-birding');
+  const notes = pages.get('/chris-izworski-michigan-birding-field-notes');
+  for (const id of ['great-egrets-may-17-2026', 'white-pelicans-may-14-2026', 'trumpeter-swans-may-1-2026', 'lesser-yellowlegs-march-27-2026']) {
+    assert.ok(journal.includes('class="field-note" id="' + id + '"'), id);
+    assert.ok(notes.includes('href="/chris-izworski-saginaw-bay-birding#' + id + '"'), id);
+  }
+  console.log('Birding photo, credit and field journal checks passed.');
+}
