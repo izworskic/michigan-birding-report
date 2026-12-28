@@ -100,6 +100,15 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   }
   const journal = pages.get('/chris-izworski-saginaw-bay-birding');
   const notes = pages.get('/chris-izworski-michigan-birding-field-notes');
+  const frame = 'https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph.jpg';
+  const count = readFileSync('public/count-waterfowl.js', 'utf8');
+  assert.ok(pages.get('/saginaw-bay').includes('href="/chris-izworski-michigan-birding-field-notes#count"'));
+  assert.ok(notes.includes('id="count"') && notes.includes('defer src="/count-waterfowl.js"'));
+  assert.match(notes, /class="count-views"[^>]+hidden>/, 'The controls require the original photograph');
+  assert.match(notes, /<details[^>]+id="count-answer">\s*<summary>Check your count<\/summary>\s*<p>Six\./, 'Answer works without JavaScript');
+  assert.ok(notes.includes('<img src="' + frame + '" width="1280" height="853"'));
+  assert.ok(notes.includes('href="https://chrisizworski.com/chris-izworski-photos/#frame-100"'));
+  assert.ok(count.includes(frame) && count.includes('image.naturalWidth') && count.includes('image.naturalHeight'));
   for (const id of ['great-egrets-may-17-2026', 'white-pelicans-may-14-2026', 'trumpeter-swans-may-1-2026', 'lesser-yellowlegs-march-27-2026']) {
     assert.ok(journal.includes('class="field-note" id="' + id + '"'), id);
     assert.ok(notes.includes('href="/chris-izworski-saginaw-bay-birding#' + id + '"'), id);

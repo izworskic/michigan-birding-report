@@ -115,7 +115,7 @@
         "@id": "https://chrisizworski.com/#person"
       },
       "datePublished": "2026-04-29",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "mainEntityOfPage": {
         "@id": "https://michiganbirdingreport.com/chris-izworski-michigan-birding-field-notes#webpage"
       },
@@ -210,7 +210,32 @@ summary { cursor:pointer; color:var(--forest-deep); font-weight:700; padding:.2r
 :where(article, h2, section)[id] { scroll-margin-top:6rem; }
 @media(max-width:840px){ .journal-nav {position:relative} :where(article, h2, section)[id]{scroll-margin-top:1rem} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.count-frame {position:relative;overflow:hidden;border-radius:6px;background:#ede9de}
+.count-frame a {display:block}
+.count-frame a:focus-visible {outline:4px solid #fff;outline-offset:-6px}
+.count-frame img {border-radius:0;transform-origin:top left}
+.count-views {display:flex;gap:6px;flex-wrap:wrap;margin:0 0 .65rem}
+.count-views[hidden] {display:none}
+@media (scripting:enabled) {
+  .count-views[hidden] {display:flex;visibility:hidden}
+}
+.count-views button {background:#fff;flex:1 1 auto;color:var(--forest-deep);border:1px solid #94aa95;
+  font:600 .94rem/1.15 var(--font-body);padding:.45rem .4rem;min-height:44px;border-radius:5px;cursor:pointer}
+.count-views [aria-pressed=true] {color:white;background:var(--forest-deep);border-color:var(--forest-deep)}
+.count-views button:focus-visible,summary:focus-visible {outline:3px solid #8a4918;outline-offset:2px}
+.count-frame span {position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - var(--rise)));
+  --rise:17px;width:24px;height:24px;line-height:22px;text-align:center;background:#fff7d7;
+  font-size:15px;font-weight:700;font-family:system-ui,sans-serif;color:#0c332b;border:1px solid #21352c;border-radius:50%}
+.count-frame span:nth-of-type(even) {--rise:48px}
+.count-frame span::after {content:"";position:absolute;left:calc(50% - 1px);top:100%;height:var(--rise);
+  width:2px;background:#fff7d7;box-shadow:0 0 1px #0b1816}
+.main .count-hint {color:#304c38;font-size:.94rem;margin:.4rem 0 .25rem;line-height:1.5}
+.main .count-hint:empty {display:none}
+.bay-print {margin-bottom:.6rem}
+#count-answer {margin:.75rem 0 1.1rem;padding:.68rem 1rem}
+#count-answer summary {min-height:44px;line-height:1.4;padding:.65rem 0}
 </style>
+<script defer src="/count-waterfowl.js"></script>
 </head>
 <body>
 <header class="field-nav">
@@ -237,10 +262,18 @@ summary { cursor:pointer; color:var(--forest-deep); font-weight:700; padding:.2r
     <article class="main">
       <h2 id="count">How many birds are on the water?</h2>
       <figure class="bay-print">
-        <a href="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph.jpg"><img src="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph.jpg" width="1280" height="853" fetchpriority="high" alt="Waterfowl in a line on Saginaw Bay, with two overlapping near the middle and a freighter on the horizon"></a>
-        <figcaption>Count only the birds resting on the water. Open the photograph to check where two bodies meet. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-100">Saginaw Bay photograph by Chris Izworski</a>.</figcaption>
+        <div class="count-views" role="group" aria-label="View the same Saginaw Bay photograph" hidden>
+          <button type="button" aria-pressed="true">Full frame</button>
+          <button type="button" aria-pressed="false">Waterline</button>
+          <button type="button" aria-pressed="false">Close-up</button>
+        </div>
+        <div class="count-frame">
+          <a href="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph.jpg"><img src="https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph.jpg" width="1280" height="853" fetchpriority="high" alt="Waterfowl in a line on Saginaw Bay, with two overlapping near the middle and a freighter on the horizon"></a>
+        </div>
+        <p class="count-hint" role="status" aria-atomic="true">Count from left to right. Leave out anything above the horizon.</p>
+        <figcaption><a href="https://chrisizworski.com/chris-izworski-photos/#frame-100">Saginaw Bay photograph by Chris Izworski</a>. Select the photograph to see the original.</figcaption>
       </figure>
-      <details class="note">
+      <details class="note" id="count-answer">
         <summary>Check your count</summary>
         <p>Six. Start with the bird on the left. The next dark patch has two necks, one just behind the other. Three more birds trail off to the right. There’s also a bird high in the sky on the left. Keep it out of the count on the water.</p>
       </details>
