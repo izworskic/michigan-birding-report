@@ -77,6 +77,9 @@ console.log('Creator entity checks passed for homepage and all author pages.');
     const image = page.primaryImageOfPage;
     const lead = image.contentUrl;
     assert.equal(image.creator['@id'], personId, path);
+    assert.equal(image.copyrightNotice, '© Chris Izworski', path);
+    assert.equal(image.acquireLicensePage, 'https://chrisizworski.com/connect/', path);
+    assert.ok(html.split('<figcaption>')[1].split('</figcaption>')[0].includes('href="' + image.acquireLicensePage + '"'), path);
     assert.match(lead, /^https:\/\/.+\.jpg$/, path);
     assert.ok(html.includes('property="og:image" content="' + lead + '"'), path);
     assert.ok(html.includes('name="twitter:image" content="' + lead + '"'), path);
@@ -103,6 +106,7 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   const node = JSON.parse(profile.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n => n['@type'] === 'ProfilePage');
   assert.equal(node.primaryImageOfPage.url, node.url + '#waterline');
   assert.equal(node.primaryImageOfPage.creditText, 'Chris Izworski');
+  assert.equal(new Date(node.dateModified).toISOString(), node.dateModified.replace(/Z$/, '.000Z'), 'Profile time must include UTC hours, minutes and seconds');
   assert.ok(map.split('<loc>' + node.url + '</loc>')[1].split('</url>')[0].includes('<lastmod>' + node.dateModified + '</lastmod>'));
 
   for (const [path, html] of pages) {
