@@ -93,6 +93,18 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   }
   assert.equal(leads.size, 3, 'Use a different field photograph for each page');
   pages.set('/saginaw-bay', readFileSync('public/saginaw-bay.html', 'utf8'));
+  const profile = pages.get('/chris-izworski');
+  const field = profile.match(/<figure [^>]*id="waterline">([\s\S]*?)<\/figure>/)?.[1];
+  const flock = 'https://michiganbirdingreport.com/images/saginaw-bay-flock-and-wader.jpg';
+  assert.ok(field?.includes('<summary>Show the bird at the waterline</summary>'));
+  assert.equal(field.split('src="' + flock + '"').length-1, 2, 'Reuse the full photograph for the detail');
+  assert.ok(field.includes('chris-izworski-photos/#frame-127'));
+  assert.ok(pages.get('/saginaw-bay').includes('href="/chris-izworski#waterline"'));
+  const node = JSON.parse(profile.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n => n['@type'] === 'ProfilePage');
+  assert.equal(node.primaryImageOfPage.url, node.url + '#waterline');
+  assert.equal(node.primaryImageOfPage.creditText, 'Chris Izworski');
+  assert.ok(map.split('<loc>' + node.url + '</loc>')[1].split('</url>')[0].includes('<lastmod>' + node.dateModified + '</lastmod>'));
+
   for (const [path, html] of pages) {
     for (const [, target, id] of html.matchAll(/href="(\/chris-izworski[^"#]*)?#([^"]+)"/g)) {
       assert.ok(pages.get(target || path)?.includes('id="' + id + '"'), path + ' links to missing ' + id);
