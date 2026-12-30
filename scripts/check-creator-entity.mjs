@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const personId = 'https://chrisizworski.com/#person';
@@ -130,4 +131,36 @@ console.log('Creator entity checks passed for homepage and all author pages.');
     assert.ok(notes.includes('href="/chris-izworski-saginaw-bay-birding#' + id + '"'), id);
   }
   console.log('Birding photo, credit and field journal checks passed.');
+}
+
+// Keep the archival photograph separate from the feed of recent sightings.
+{
+  const html = readFileSync('public/index.html', 'utf8');
+  const page = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(m => JSON.parse(m[1])).find(n => n['@type'] === 'WebPage');
+  const image = page.primaryImageOfPage;
+  const path = '/images/saginaw-bay-flock-and-wader.jpg';
+  assert.equal(createHash('sha256').update(readFileSync('public' + path)).digest('hex'),
+    '4e0767adadc1b97f39af016e232dc8268bca6a406930b31a5d5e741b8f5ceec3');
+  assert.equal(image.contentUrl, page.url + path);
+  assert.deepEqual([image.width, image.height, image.creator['@id'], image.creditText], [1280, 853, personId, 'Chris Izworski']);
+  assert.equal(image.copyrightNotice, '© Chris Izworski');
+  assert.equal(image.url, page.url + '/#flock');
+  assert.equal(page.citation[0], 'https://freighterviewfarms.com/2024/09/17/cormorants-saginaw-bay/');
+  const lesson = html.split('id="flock"')[1].split('</section>')[0];
+  assert.ok(lesson.includes('href="' + page.citation[0] + '"') && lesson.includes('September 17, 2024'));
+  assert.ok(lesson.includes('href="/chris-izworski#waterline">Chris Izworski</a>'));
+  assert.ok(lesson.includes('href="' + image.acquireLicensePage + '"'));
+  assert.ok(readFileSync('public/chris-izworski.html', 'utf8').includes('id="waterline"'));
+  assert.ok(lesson.includes('<img src="' + image.contentUrl + '" width="1280" height="853" alt="' + image.caption + '"'));
+  assert.match(lesson, /practice count[\s\S]+<details>\s*<summary>Check your count<\/summary>\s*<p><strong>At least 12\./);
+  for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) {
+    assert.ok(html.includes('"' + key + '" content="' + image.contentUrl + '"'));
+  }
+  assert.ok(html.includes('property="og:image:type" content="image/jpeg"'));
+  assert.ok(html.indexOf('id="map"') < html.indexOf('id="feed"') && html.indexOf('id="feed"') < html.indexOf('id="flock"'));
+  const map = readFileSync('public/sitemap.xml', 'utf8');
+  const entry = map.split('<loc>' + page.url + '/</loc>')[1].split('</url>')[0];
+  assert.ok(entry.includes('<image:loc>' + image.contentUrl + '</image:loc>'));
+  console.log('Home field lesson, credited original and journal link passed.');
 }

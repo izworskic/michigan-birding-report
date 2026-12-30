@@ -478,3 +478,56 @@ body {
     display: none;
   }
 }
+
+/* A dated lesson follows the changing feed. Keep the whole shoreline in view. */
+.bay-lesson {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(22px, 3vw, 42px);
+  align-items: center;
+  background: #f8f6ed;
+  border-block: 1px solid #dadfce;
+  margin: 2.25rem 0;
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.bay-lesson figure, .bay-lesson p, .bay-lesson h2 { margin: 0; }
+.bay-lesson figure > a, .bay-lesson img { display: block; }
+.bay-lesson img { width: 100%; height: auto; }
+.bay-lesson figcaption {
+  font-size: .85rem;
+  color: var(--text-light);
+  margin-top: .55rem;
+  line-height: 1.5;
+}
+.bay-copy { font-size: 1rem; line-height: 1.55; }
+.bay-lesson .bay-copy > * + * { margin-top: .85rem; }
+.bay-copy h2 {
+  color: var(--pine);
+  font: normal clamp(1.7rem, 2.6vw, 2.2rem)/1.1 Georgia, serif;
+  letter-spacing: -.02em;
+}
+.bay-lesson .bay-label {
+  color: #75540c;
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+.bay-lesson a {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.bay-copy summary {
+  color: var(--pine);
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  border-top: 1px solid #ccd3be;
+  padding-block: .75rem;
+}
+.bay-copy summary:hover { text-decoration: underline; }
+.bay-copy details p { margin-top: .5rem; }
+@media (max-width: 850px) {
+  .bay-lesson { grid-template-columns: minmax(0, 1fr); }
+}
