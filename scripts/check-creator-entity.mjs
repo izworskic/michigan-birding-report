@@ -108,6 +108,11 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   assert.equal(node.primaryImageOfPage.url, node.url + '#waterline');
   assert.equal(node.primaryImageOfPage.creditText, 'Chris Izworski');
   assert.equal(new Date(node.dateModified).toISOString(), node.dateModified.replace(/Z$/, '.000Z'), 'Profile time must include UTC hours, minutes and seconds');
+  for (const url of ['https://www.saveourshoreline.org/board-of-directors', 'https://www.michigan.gov/recsearch/parks/baycity']) {
+    assert.ok(node.citation.includes(url), 'Missing source for the creator or field visit');
+    assert.ok(profile.split('<main')[1].includes('<a href="' + url + '">'), 'Missing visible source ' + url);
+    assert.ok(!profile.includes('<a href="' + url + '" rel="me"'), 'Independent records are citations');
+  }
   assert.ok(map.split('<loc>' + node.url + '</loc>')[1].split('</url>')[0].includes('<lastmod>' + node.dateModified + '</lastmod>'));
 
   for (const [path, html] of pages) {
