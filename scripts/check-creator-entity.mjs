@@ -159,8 +159,18 @@ console.log('Creator entity checks passed for homepage and all author pages.');
   assert.ok(readFileSync('public/chris-izworski.html', 'utf8').includes('id="waterline"'));
   assert.ok(lesson.includes('<img src="' + image.contentUrl + '" width="1280" height="853" alt="' + image.caption + '"'));
   assert.match(lesson, /practice count[\s\S]+<details>\s*<summary>Check your count<\/summary>\s*<p><strong>At least 12\./);
-  for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) {
+  for (const key of ['og:image', 'og:image:secure_url']) {
     assert.ok(html.includes('"' + key + '" content="' + image.contentUrl + '"'));
+  }
+  const published = html.includes('name="creator" content="Chris Izworski"');
+  const xImage = published
+    ? 'https://chrisizworski.com/assets/x-cards/michigan-birding-report-1a4d69d9-chris-izworski.jpg'
+    : image.contentUrl;
+  assert.equal(html.match(/name="twitter:image"/g)?.length, 1);
+  assert.ok(html.includes('name="twitter:image" content="' + xImage + '"'));
+  if (published) {
+    assert.ok(html.includes('name="twitter:image:alt" content="A flock rises over Saginaw Bay while a long-necked bird stands in the shallows. Page by Chris Izworski."'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
   }
   assert.ok(html.includes('property="og:image:type" content="image/jpeg"'));
   assert.ok(html.indexOf('id="map"') < html.indexOf('id="feed"') && html.indexOf('id="feed"') < html.indexOf('id="flock"'));
