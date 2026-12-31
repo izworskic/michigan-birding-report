@@ -341,7 +341,7 @@
     }
 
     // Give named legacy links an immediate title while the profile loads.
-    if (name && !seededIdentity.code) document.title = `${name} in Michigan: Michigan Birding Report`;
+    if (name && !seededIdentity.code) document.title = `${name} in Michigan: Michigan Birding Report | Chris Izworski`;
 
     function upsertMeta(selector, attribute, value) {
       let element = document.head.querySelector(selector);
@@ -364,8 +364,8 @@
       const canonical = `${window.location.origin}/species/${encodeURIComponent(code)}`;
       const image = species.image?.url || `${window.location.origin}/og-card.png`;
 
-      document.title = title;
-      upsertMeta('meta[name="description"]', 'content', description);
+      document.title = title + " | Chris Izworski";
+      upsertMeta('meta[name="description"]', 'content', description + " By Chris Izworski.");
       upsertMeta('meta[property="og:type"]', 'content', 'article');
       upsertMeta('meta[property="og:title"]', 'content', title);
       upsertMeta('meta[property="og:description"]', 'content', description);

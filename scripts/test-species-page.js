@@ -23,8 +23,8 @@ const identity = {
 const html = renderSpeciesPage(template, identity);
 const metadata = getSpeciesMetadata(identity);
 
-assert.match(html, /<title>American Avocet in Michigan: Michigan Birding Report<\/title>/);
-assert.ok(html.includes(`content="${metadata.description}"`));
+assert.match(html, /<title>American Avocet in Michigan: Michigan Birding Report \| Chris Izworski<\/title>/);
+assert.ok(html.includes(`<meta name="description" content="${metadata.description} By Chris Izworski.">`));
 assert.match(html, /<link rel="canonical" href="https:\/\/michiganbirdingreport\.com\/species\/ameavo">/);
 assert.match(html, /<h1>American Avocet<\/h1>/);
 assert.match(html, /<p class="species-sci">Recurvirostra americana<\/p>/);
