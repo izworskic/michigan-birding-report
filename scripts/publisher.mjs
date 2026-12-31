@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 
 const origin = 'https://michiganbirdingreport.com';
 const email = '<a href="mailto:izworski@gmail.com">izworski@gmail.com</a>';
+const descriptions = {
+  privacy: 'Chris Izworski explains how Michigan Birding Report handles location, saved birds, cookies, analytics and advertising.',
+  contact: 'Contact Chris Izworski about Michigan Birding Report, suggest a correction or report an issue with a bird or county page.',
+  terms: 'Read the terms for using Michigan Birding Report by Chris Izworski, including data sources and the limits of sighting reports.',
+};
 const pages = {
   privacy: ['Privacy policy', `
 <p>Chris Izworski publishes Michigan Birding Report. You can read the report without creating an account. This policy covers michiganbirdingreport.com. Linked sites have their own privacy practices.</p>
@@ -38,7 +43,8 @@ const nav = '<nav aria-label="Publisher information" style="display:flex;flex-wr
 for (const [slug,[title,body]] of Object.entries(pages)) {
   writeFileSync('public/'+slug+'.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} | Michigan Birding Report</title><link rel="canonical" href="${origin}/${slug}">
+<title>${title} | Michigan Birding Report | Chris Izworski</title>
+<meta name="description" content="${descriptions[slug]}"><link rel="canonical" href="${origin}/${slug}">
 <style>body{margin:0;background:#fafbf7;color:#193833;font:18px/1.65 system-ui}header{background:#123f37;padding:20px;text-align:center}header a{color:white;font-weight:700}main{max-width:66ch;margin:auto;padding:36px 22px 60px}h1,h2{line-height:1.15;font-family:Georgia,serif}h1{font-size:clamp(36px,6vw,54px);margin:0 0 12px}h2{margin-top:1.6em}a{color:#006052;text-underline-offset:3px;overflow-wrap:anywhere}small{color:#496359}</style></head>
 <body><header><a href="/">Michigan Birding Report</a></header><main><h1>${title}</h1><small>Updated December 15, 2026</small>${body}</main></body></html>`);
 }
